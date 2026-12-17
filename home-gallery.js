@@ -1,11 +1,11 @@
-import { caseStudies } from './case-data.js';
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function initializeHomeGallery() {
+export function initializeHomeGallery(caseStudies = []) {
   const featured = document.querySelector('.page-index .hp-gallery');
   if (!featured || document.querySelector('[data-home-gallery]')) return;
-  const cards = caseStudies.map(item => `<a class="home-gallery-card" href="/case-study.html?case=${item.slug}">
-    <img src="/assets/cases-page/${item.image}" alt="${item.title}" loading="lazy" width="640" height="480">
-    <span>${item.title}</span></a>`).join('');
+  const cards = caseStudies.map(item => `<a class="home-gallery-card" href="/case-study.html?case=${encodeURIComponent(item.id)}">
+    <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" width="640" height="480">
+    <span>${esc(item.title)}</span></a>`).join('');
   featured.classList.add('home-gallery');
   featured.setAttribute('data-home-gallery', '');
   featured.querySelector('.hp-gallery-grid').outerHTML = `

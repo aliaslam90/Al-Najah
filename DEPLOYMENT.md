@@ -2,6 +2,8 @@
 
 Run `npm run build`. Upload the contents of `dist/` to the hosting document root, including the hidden `.htaccess` and the `api/` directory. Do not upload the source project or node_modules.
 
+**CMS (December 2026):** the site's content now comes from the CMS at `/admin`. Upload the `cms/` folder too and follow the first-deployment steps in `CMS.md`. The page code now lives in `src/site/` and the content in `src/content/defaults.js`; `production-baseline.js` was replaced by them (its CSS is still used).
+
 The ZIP supplied on October 5, 2026 contains compiled production files rather than editable source. `production-baseline.js` and `production-baseline.css` preserve that newer application, including the loader, updated assets, and layout. `src.js` now builds that baseline with `forms.js` and `responsive-fixes.css`. The earlier source modules and `src-legacy.js` are retained for reference; they are not active build inputs. HTML metadata, sitemap, robots, manifest, 404 page, and Apache configuration were synchronized from the ZIP.
 
 Both case requests and newsletter enquiries POST to `/api/send-email.php`. The recipient is fixed to info@alnajahlab.com. PHP 7.4+ with an enabled `mail()` transport is required. Configure the hosting mail transport and authorize info@alnajahlab.com as a sender (including the provider's required SPF/DKIM settings). If the hosting plan does not support PHP or mail(), use a supported authenticated mail service before deployment. Never put mail credentials into browser JavaScript.

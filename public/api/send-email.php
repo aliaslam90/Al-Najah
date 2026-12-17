@@ -46,10 +46,16 @@ if (count($attempts) >= 5) {
 }
 $attempts[] = time(); rewind($lock); ftruncate($lock, 0); fwrite($lock, json_encode($attempts));
 flock($lock, LOCK_UN); fclose($lock);
+require_once __DIR__ . '/inbox-bridge.php';
+$inboxId = $type === 'case'
+    ? api_inbox_save('case', field($data, 'name'), $email, field($data, 'phone', 60), field($data, 'service') ?: 'Case request', ['Clinic' => field($data, 'clinic'), 'Case type' => field($data, 'service')])
+    : api_inbox_save('newsletter', '', $email, '', 'Newsletter signup', []);
 $subject = $type === 'case' ? 'New case enquiry — Al Najah Dental Lab' : 'Newsletter subscription enquiry';
 $headers = "From: Al Najah Dental Lab <info@alnajahlab.com>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
 if (!function_exists('mail') || !@mail('info@alnajahlab.com', $subject, $body, $headers)) {
     error_log('Al Najah website: mail transport rejected a ' . $type . ' enquiry.');
+    api_inbox_sent($inboxId, false);
     respond(503, false, 'Mail service unavailable.');
 }
+api_inbox_sent($inboxId, true);
 respond(200, true, 'Message accepted by the mail server.');

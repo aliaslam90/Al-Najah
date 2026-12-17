@@ -1,1 +1,25 @@
-{"scripts":{"dev":"vite --host 0.0.0.0","build":"vite build"},"devDependencies":{"vite":"^7.1.3"}}
+{
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "cms:seed": "node scripts/export-seed.mjs",
+    "cms:dev": "php -d upload_max_filesize=64M -d post_max_size=66M -S 127.0.0.1:8090 cms/dev-router.php"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "lucide-react": "^0.487.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sonner": "^2.0.3",
+    "tailwindcss": "^4.1.12",
+    "tw-animate-css": "^1.3.8",
+    "typescript": "^7.0.2",
+    "vite": "^7.1.3"
+  },
+  "name": "al-najah-website",
+  "private": true,
+  "type": "module"
+}

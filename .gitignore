@@ -3,3 +3,7 @@ hero-video/video.mov
 
 node_modules/
 al-najah-updated-hosting.zip
+
+# CMS: secrets, local data
+cms/config.php
+.cms-data/
