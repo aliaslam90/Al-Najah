@@ -1,0 +1,26 @@
+# Al Najah CMS API: every request goes through index.php
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Always use HTTPS (except certificate renewal checks)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # Never serve internal files directly
+  RewriteRule ^(lib|seed|tests)(/|$) - [F,L]
+  RewriteRule ^(config\.php|config\.sample\.php|setup\.php)$ - [F,L]
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<FilesMatch "\.(sqlite|sql|log|md|json|lock)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Cache-Control "no-store"
+</IfModule>

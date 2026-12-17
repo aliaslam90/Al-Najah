@@ -1,0 +1,1263 @@
+{
+ "page:home": {
+  "seo": {
+   "title": "Al Najah Dental Lab | Precision Dental Restorations UAE",
+   "description": "Premium dental laboratory in Abu Dhabi offering crowns, bridges, implants, veneers, dentures, aligners and fully digital dental workflows."
+  },
+  "hero": {
+   "video": "/assets/hero-web-CRLsv-6o.mp4",
+   "posterImage": "/assets/home/424-2387-img-photo160681184168923dfddce3e95.png",
+   "intro": "Al Najah Dental Lab..",
+   "titleHtml": "The Silent Art Behind<br>Every Confident Smile",
+   "button": "Start a Case",
+   "buttonLink": "#start",
+   "scrollLabel": "Scroll"
+  },
+  "stats": [
+   {
+    "value": "600+",
+    "label": "Partner Clinics"
+   },
+   {
+    "value": "14+",
+    "label": "Years of Experience"
+   },
+   {
+    "value": "500K+",
+    "label": "Cases Delivered"
+   },
+   {
+    "value": "3 days",
+    "label": "Average Turnaround"
+   }
+  ],
+  "purpose": {
+   "kicker": "Our Purpose",
+   "titleHtml": "Built on Craft.<br><i>Driven by Care.</i>",
+   "text": "At Al Najah Dental Lab, our technicians bring together skilled craftsmanship, advanced technology, and an eye for natural aesthetics. Working closely with clinicians, we refine every detail to create restorations that reflect the patient's individuality and the dentist's vision.",
+   "button": "About Our Lab",
+   "buttonLink": "/about.html",
+   "cards": [
+    {
+     "label": "Our Vision",
+     "title": "To Be the Region's Trusted Reference",
+     "paragraphs": [
+      "To become the region's most trusted premium dental laboratory reference, recognized for precision, natural aesthetics, and unwavering reliability.",
+      "We envision a future where dentists rely on Al Najah Dental Lab as their preferred laboratory partner for complex and aesthetic cases, confident that every result will meet the highest standards of quality and authenticity.",
+      "Our vision is to elevate laboratory craftsmanship and set a benchmark for excellence that inspires clinicians and advances patient care across the region."
+     ]
+    },
+    {
+     "label": "Our Mission",
+     "title": "Crafting Precision. Supporting Clinicians.",
+     "paragraphs": [
+      "To support clinicians in delivering exceptional dentistry through precision-crafted dental solutions that combine advanced technology, aesthetic sensitivity, and disciplined craftsmanship.",
+      "We work as an extension of the dentist, refining every detail until each restoration feels natural, accurate, and worthy of the patient who will wear it.",
+      "Through innovation, continuous education, and unwavering dedication, we transform laboratory work into a trusted partnership that enhances clinical outcomes and professional confidence."
+     ]
+    }
+   ]
+  },
+  "technology": {
+   "kicker": "Digital Dentistry",
+   "titleHtml": "Technology that earns<br><i>clinical confidence.</i>",
+   "text": "Every restoration runs through a fully digital pipeline of scanning, design, milling, and printing, operated by technicians who treat the software as a tool, not a shortcut.",
+   "linkText": "Explore our technology",
+   "linkHref": "/technology.html",
+   "items": [
+    {
+     "iconImage": "/assets/home/424-2494-img-svg1.svg",
+     "title": "Intraoral Scanning",
+     "text": "Open-system digital impressions with sub-micron accuracy from any major scanner."
+    },
+    {
+     "iconImage": "/assets/home/424-2494-img-svg2.svg",
+     "title": "Digital Design",
+     "text": "Restorations designed by senior technicians in Software with full version control."
+    },
+    {
+     "iconImage": "/assets/home/424-2494-img-svg3.svg",
+     "title": "CAD/CAM",
+     "text": "End-to-end computer-aided design and manufacturing for consistent, repeatable results."
+    },
+    {
+     "iconImage": "/assets/home/424-2494-img-svg4.svg",
+     "title": "Milling Technologies",
+     "text": "Six-axis wet and dry milling across zirconia, titanium, and PMMA."
+    },
+    {
+     "iconImage": "/assets/home/424-2494-img-svg5.svg",
+     "title": "3D Printing",
+     "text": "In-house printing of models, surgical guides, and try-ins often overnight."
+    }
+   ]
+  },
+  "featuredCases": {
+   "kicker": "Featured Cases",
+   "titleHtml": "Selected work, with the clinical<br><i>detail that matters.</i>",
+   "linkText": "View full case studies",
+   "linkHref": "/cases.html",
+   "items": [
+    {
+     "image": "/assets/home/updated-anterior-20261006.webp",
+     "category": "Aesthetic",
+     "title": "Anterior Lithium Disilicate Veneers",
+     "caseId": "anterior-veneers"
+    },
+    {
+     "image": "/assets/home/updated-full-arch-20261006.webp",
+     "category": "Implant",
+     "title": "Single Full-Arch Zirconia, Screw-Retained - Cemented",
+     "caseId": "full-arch-zirconia"
+    },
+    {
+     "image": "/assets/home/updated-posterior-20261006.webp",
+     "category": "Restorative",
+     "title": "Anterior and Posterior Crown and Bridge",
+     "caseId": "posterior-crowns"
+    },
+    {
+     "image": "/assets/home/updated-denture-20261006.webp",
+     "category": "Removable",
+     "title": "Full dentures and partial, orthodontic appliances",
+     "caseId": "digital-denture"
+    }
+   ]
+  },
+  "services": {
+   "kicker": "Our Services",
+   "titleHtml": "Comprehensive<br><i>dental solutions.</i>",
+   "text": "From fixed prosthetics to digital workflows, every restoration delivered with precision, care, and master craftsmanship.",
+   "items": [
+    {
+     "title": "Fixed",
+     "titleItalic": "Prosthetics",
+     "text": "Crowns, bridges, and inlays crafted with precision for lasting aesthetics and function.",
+     "badge": "Most Requested",
+     "link": "/services.html"
+    },
+    {
+     "title": "Removable Prosthetics",
+     "titleItalic": "",
+     "text": "Complete and partial dentures designed for comfort, fit, and natural appearance.",
+     "badge": "",
+     "link": "/services.html"
+    },
+    {
+     "title": "Implant Solutions",
+     "titleItalic": "",
+     "text": "Custom abutments, screw-retained crowns, and implant-supported bridges.",
+     "badge": "",
+     "link": "/services.html"
+    },
+    {
+     "title": "Aesthetic and Cosmetic",
+     "titleItalic": "",
+     "text": "Veneers, smile design, and layered restorations for exceptional cosmetic results.",
+     "badge": "",
+     "link": "/services.html"
+    },
+    {
+     "title": "Orthodontic Appliances",
+     "titleItalic": "",
+     "text": "Retainers, aligners, and functional appliances fabricated to specification.",
+     "badge": "",
+     "link": "/services.html"
+    }
+   ]
+  },
+  "workflow": {
+   "kicker": "Digital Workflow",
+   "titleHtml": "From scan to smile,<br><i>in five clear steps.</i>",
+   "text": "Every case follows the same documented path, you always know exactly where your restoration is in the lab.",
+   "steps": [
+    {
+     "iconImage": "/assets/home/424-2716-img-svg.svg",
+     "title": "Scan",
+     "text": "Upload an intraoral scan or send an impression. Open STL from any major scanner."
+    },
+    {
+     "iconImage": "/assets/home/424-2716-img-svg1.svg",
+     "title": "Design",
+     "text": "A senior designer drafts the restoration in software."
+    },
+    {
+     "iconImage": "/assets/home/424-2716-img-svg2.svg",
+     "title": "Approval",
+     "text": "Review the design and sign off or request adjustments before we manufacture."
+    },
+    {
+     "iconImage": "/assets/home/424-2716-img-svg3.svg",
+     "title": "Manufacturing",
+     "text": "Six-axis milling, 3D printing, layering, and three documented QC checkpoints."
+    },
+    {
+     "iconImage": "/assets/home/424-2716-img-svg4.svg",
+     "title": "Delivery",
+     "text": "Sterile-packed delivery to your clinic, with follow-up after seating."
+    }
+   ]
+  },
+  "whyChoose": {
+   "kicker": "Why Choose Us",
+   "titleHtml": "<i>Where every case is treated like<br>it carries your name.</i>",
+   "promiseLabel": "The Promise",
+   "promiseTitle": "A restoration is never just a restoration.",
+   "promiseText": "It is a patient sitting in your chair, trusting that what you place will feel like it was always theirs. We build for that moment, and we have done so since 2012.",
+   "paragraphs": [
+    "We design the entire process so the work fits the first time, from the first scan to the case in your hand. When we give you a date, we mean it. When you call, a real person who knows your case answers. And when a patient smiles at the result, that is the only review we are working for.",
+    "This is what a partnership feels like when precision, honesty, and care are not promises on a page, but the way we work every single day."
+   ],
+   "quote": "Bring us your most difficult case. That is where we do our best work.",
+   "possibleTitle": "What Makes This Possible",
+   "capabilities": [
+    "Professional Technicians",
+    "Expert Implant and Full Arch Solutions",
+    "Premium Certified Materials",
+    "Multi Stage Quality Assurance",
+    "Predictable Turnaround Times",
+    "Advanced Cases",
+    "Personalized Communication"
+   ]
+  },
+  "benefits": {
+   "kicker": "Why Choose Us",
+   "titleHtml": "Get the best<br><i>from every case.</i>",
+   "items": [
+    {
+     "iconImage": "/assets/home/424-2862-img-svg.svg",
+     "title": "Precision",
+     "text": "Every restoration is measured, checked, and re-checked before it leaves the lab."
+    },
+    {
+     "iconImage": "/assets/home/424-2862-img-svg1.svg",
+     "title": "Reliability",
+     "text": "Consistent turnaround times you can build a patient schedule around."
+    },
+    {
+     "iconImage": "/assets/home/424-2862-img-svg2.svg",
+     "title": "Innovation",
+     "text": "Continuous investment in digital scanning, design, and manufacturing technology."
+    },
+    {
+     "iconImage": "/assets/home/424-2862-img-svg3.svg",
+     "title": "Accountability",
+     "text": "A named point of contact for every doctor, and full traceability on every case."
+    }
+   ]
+  },
+  "partners": {
+   "kicker": "Quality You Can Trust",
+   "title": "Partners",
+   "text": "Our lab uses trusted, industry-leading brands to deliver quality and reliability in every result.",
+   "logos": [
+    {
+     "logo": "/assets/home/partner-datron.png",
+     "name": "Datron"
+    },
+    {
+     "logo": "/assets/home/partner-dynamic.png",
+     "name": "Dynamic Abutment Solutions"
+    },
+    {
+     "logo": "/assets/home/partner-ivoclar.png",
+     "name": "Ivoclar"
+    },
+    {
+     "logo": "/assets/home/partner-vita.png",
+     "name": "Vita"
+    },
+    {
+     "logo": "/assets/home/partner-zirkonzahn.png",
+     "name": "Zirkonzahn"
+    },
+    {
+     "logo": "/assets/home/partner-zircon.png",
+     "name": "Zircon Medical Equipment"
+    },
+    {
+     "logo": "/assets/home/partner-dentium.png",
+     "name": "Dentium"
+    }
+   ]
+  },
+  "gallery": {
+   "_note": "The moving strip of case photos. The photos come from Lists → Case studies.",
+   "kicker": "Featured Work",
+   "titleHtml": "Precision. Artistry.<br><i>Quiet detail.</i>",
+   "button": "View Full Gallery",
+   "buttonLink": "/cases.html"
+  },
+  "testimonials": {
+   "kicker": "Doctor Stories",
+   "titleHtml": "Trusted by<br><i>Middle East clinicians.</i>",
+   "text": "Real experiences from our clinic partners, leaders in their fields who depend on Al Najah Dental Lab for exceptional results.",
+   "items": [
+    {
+     "quote": "The precision of their zirconia restorations is unmatched. We rarely need chairside adjustments, which saves us significant time and keeps our patients delighted.",
+     "name": "Dr. Ahmed",
+     "place": "Dubai Premier Dental · Dubai, UAE",
+     "initial": "A"
+    },
+    {
+     "quote": "Every case arrives beautifully finished and on schedule. Their technicians communicate clearly and solve complex details before they ever reach the chair.",
+     "name": "Dr. Sara",
+     "place": "Gulf Smile Clinic · Abu Dhabi, UAE",
+     "initial": "S"
+    },
+    {
+     "quote": "Their digital workflow gives our team confidence. Design approvals are fast, predictable, and genuinely collaborative.",
+     "name": "Dr. Omar",
+     "place": "Pearl Dental Centre · Doha, Qatar",
+     "initial": "O"
+    },
+    {
+     "quote": "Al Najah Dental Lab has become a trusted extension of our clinic, delivering precise work, thoughtful support, and remarkable consistency.",
+     "name": "Dr. Lina",
+     "place": "The Dental Studio · Manama, Bahrain",
+     "initial": "L"
+    }
+   ]
+  },
+  "showCaseForm": true
+ },
+ "page:about": {
+  "seo": {
+   "title": "About Us | Al Najah Dental Lab",
+   "description": ""
+  },
+  "hero": {
+   "kicker": "About Al Najah Dental Lab",
+   "titleHtml": "The Quiet Art Behind <i>Every Confident Smile</i>",
+   "text": "From a small lab in Abu Dhabi to the Middle East's most trusted prosthetic partner, built one restoration at a time."
+  },
+  "story": {
+   "image": "/assets/about-page/lab-interior.png",
+   "imageAlt": "Al Najah Dental Lab dental technician hand-finishing a restoration",
+   "kicker": "Our Story",
+   "titleHtml": "The partner behind <i>every dentist's best work.</i>",
+   "paragraphs": [
+    "Behind every Al Najah Dental Lab restoration is a skilled dental technician with an eye for detail and a deep respect for the craft. Our technicians combine hands-on expertise with digital precision, carefully refining every contour, contact, and shade for a result that feels natural to the patient.",
+    "Working closely with clinicians, we bring their vision to life with care and consistency. Every case carries their trust and our responsibility to deliver work worthy of it."
+   ]
+  },
+  "visionMission": {
+   "visionLabel": "Our Vision",
+   "vision": [
+    "To become the region's most trusted premium dental laboratory reference, recognized for precision, natural aesthetics, and unwavering reliability.",
+    "We envision a future where dentists rely on Al Najah Dental Lab as their preferred laboratory partner for complex and aesthetic cases, confident that every result will meet the highest standards of quality and authenticity.",
+    "Our vision is to elevate laboratory craftsmanship and set a benchmark for excellence that inspires clinicians and advances patient care across the region."
+   ],
+   "missionLabel": "Our Mission",
+   "mission": [
+    "To support clinicians in delivering exceptional dentistry through precision-crafted dental solutions that combine advanced technology, aesthetic sensitivity, and disciplined craftsmanship.",
+    "We work as an extension of the dentist, refining every detail until each restoration feels natural, accurate, and worthy of the patient who will wear it.",
+    "Through innovation, continuous education, and unwavering dedication, we transform laboratory work into a trusted partnership that enhances clinical outcomes and professional confidence."
+   ]
+  },
+  "principles": {
+   "kicker": "What We Stand For",
+   "titleHtml": "Seven principles <i>that shape<br> every case.</i>",
+   "items": [
+    {
+     "title": "Precision",
+     "text": "Accuracy is not a step in our process. It is our language."
+    },
+    {
+     "title": "Craftsmanship",
+     "text": "Excellence is built by hands that care and eyes that understand."
+    },
+    {
+     "title": "Partnership",
+     "text": "True partnership means reliability without question and support without noise."
+    },
+    {
+     "title": "Responsibility",
+     "text": "Responsibility is the foundation of trust and the measure of our professionalism."
+    },
+    {
+     "title": "Authentic Aesthetics",
+     "text": "True aesthetics are felt before they are seen."
+    },
+    {
+     "title": "Innovation",
+     "text": "Progress strengthens our craft and supports modern clinical care."
+    },
+    {
+     "title": "Dedication",
+     "text": "Dedication is what transforms skill into mastery."
+    }
+   ]
+  },
+  "showCaseForm": false
+ },
+ "page:services": {
+  "seo": {
+   "title": "Products & Services | Al Najah Dental Lab",
+   "description": ""
+  },
+  "hero": {
+   "kicker": "Products & Services",
+   "titleHtml": "200+ Services, <i>Every Case Covered</i>",
+   "textHtml": "Everything your clinic needs, in one lab. Our services span five categories: fixed prosthetics, removable,<br>implant, orthodontic, and digital solutions, all handled in-house."
+  },
+  "items": [
+   {
+    "id": "fixed",
+    "image": "/assets/services-page/crowns-bridges.jpg",
+    "eyebrow": "1 Fixed Prosthetics",
+    "title": "Crowns, Bridges & Inlays",
+    "description": "Precision-milled and hand-finished crowns and bridges. Each case is matched to clinical context, material, margin, and contour.",
+    "features": [
+     "Zirconia crowns",
+     "Lithium disilicate (e.max) crowns",
+     "PFM and full-cast crowns",
+     "Anterior and posterior bridges",
+     "Inlays, onlays, and overlays",
+     "Maryland and bridges"
+    ]
+   },
+   {
+    "id": "removable",
+    "image": "/assets/services-page/complete-partial-dentures.jpg",
+    "eyebrow": "2 Removable Prosthetics",
+    "title": "Complete & Partial Dentures",
+    "description": "Digitally designed dentures that fit on first try. Traditional craftsmanship in setup and characterization, modern accuracy in base adaptation.",
+    "features": [
+     "Conventional complete dentures",
+     "Digital CAD/CAM dentures",
+     "Cast partial frameworks",
+     "Flexible Dentures",
+     "Implant-retained overdentures",
+     "Immediate and transitional dentures"
+    ]
+   },
+   {
+    "id": "implants",
+    "image": "/assets/services-page/implant-solutions.jpg",
+    "eyebrow": "3 Custom Abutments & Restorations",
+    "title": "Implant Solutions",
+    "description": "Full-arch to single-tooth implant restorations. Screw-retained, cement-retained, and hybrid solutions designed around your implant system.",
+    "features": [
+     "Custom titanium abutments",
+     "Zirconia hybrid abutments",
+     "Screw-retained single crowns",
+     "Implant-supported bridges",
+     "Full-arch zirconia (All-on-X)",
+     "Bar overdentures and locator setups"
+    ]
+   },
+   {
+    "id": "aesthetic",
+    "image": "/assets/services-page/veneers-smile-design.jpg",
+    "eyebrow": "4 Aesthetic & Cosmetic",
+    "title": "Veneers & Smile Design",
+    "description": "Layered porcelain and pressed ceramic veneers with hand-stained characterization. Full smile design with digital mockups and try-in stages.",
+    "features": [
+     "Lithium disilicate veneers",
+     "Feldspathic porcelain veneers",
+     "Layered zirconia crowns",
+     "Digital smile design (DSD)",
+     "3D-printed mockups",
+     "Wax-up and provisional design"
+    ]
+   },
+   {
+    "id": "orthodontic",
+    "image": "/assets/services-page/aligners-retainers-functional.jpg",
+    "eyebrow": "5 Orthodontic Appliances",
+    "title": "Aligners, Retainers & Functional",
+    "description": "In-house aligner design and printing, plus a full range of functional and retention appliances. Fast turnaround for active treatment cases.",
+    "features": [
+     "Clear aligner sets",
+     "Essix and Hawley retainers",
+     "Twin-block and bionator appliances",
+     "Expanders (RPE, Quad-helix)",
+     "Nightguards and bite splints",
+     "Sleep apnea appliances"
+    ]
+   }
+  ],
+  "showCaseForm": true
+ },
+ "page:technology": {
+  "seo": {
+   "title": "Technology | Al Najah Dental Lab",
+   "description": ""
+  },
+  "hero": {
+   "eyebrow": "Technology",
+   "title": "Digital workflow, human judgment.",
+   "textHtml": "The hardware, software, and people that turn a scan into a seated restoration <br>with the same precision, every case."
+  },
+  "showcase": [
+   {
+    "image": "/assets/technology-page/scanning.png",
+    "iconImage": "/assets/technology-page/scan.svg",
+    "eyebrow": "Intraoral Scanning",
+    "title": "Digital impressions, sub-micron accurate",
+    "text": "We accept open STL/PLY files from any major scanner, eliminating impression distortion and remakes.",
+    "machines": []
+   },
+   {
+    "image": "/assets/technology-page/design.png",
+    "iconImage": "/assets/technology-page/design.svg",
+    "eyebrow": "Digital Design",
+    "title": "Cad/Cam",
+    "text": "Every case is drafted with Smile Composer. You receive a 3D preview to approve before milling.",
+    "machines": []
+   },
+   {
+    "image": "/assets/technology-page/manufacturing.png",
+    "iconImage": "/assets/technology-page/manufacturing.svg",
+    "eyebrow": "Manufacturing",
+    "title": "Manufacturing",
+    "text": "Our mills handle zirconia, titanium, and PMMA, wet and dry, with weekly calibration.",
+    "machines": [
+     "Sirona MC XL",
+     "Zirkonzahn M5 Speed",
+     "Roland DWX",
+     "Datron D5"
+    ]
+   },
+   {
+    "image": "/assets/technology-page/post-processing.png",
+    "iconImage": "/assets/technology-page/printing.svg",
+    "eyebrow": "3D Printing",
+    "title": "Post-processing",
+    "text": "Formlabs Form 4B and Asiga MAX UV printers produce surgical guides, working models, and aesthetic try-ins in-house, keeping turnaround fast.",
+    "machines": []
+   }
+  ],
+  "stack": {
+   "eyebrow": "The Full Stack",
+   "titleHtml": "Equipment, software,<br><i>and the people behind it.</i>",
+   "items": [
+    {
+     "iconImage": "/assets/technology-page/scan.svg",
+     "label": "Scanning",
+     "title": "Lab & Intraoral Scanners",
+     "text": "Sub-micron accuracy with full impression and model digitization."
+    },
+    {
+     "iconImage": "/assets/technology-page/manufacturing.svg",
+     "label": "Design",
+     "title": "Softwares",
+     "text": "Multi-designer collaboration with version control on every case."
+    },
+    {
+     "iconImage": "/assets/technology-page/mill.svg",
+     "label": "Milling",
+     "title": "CAM & Milling",
+     "text": "Wet and dry milling across zirconia, titanium, and PMMA."
+    },
+    {
+     "iconImage": "/assets/technology-page/printing.svg",
+     "label": "Printing",
+     "title": "3D Printing",
+     "text": "Surgical guides, models, try-ins, and aligners."
+    },
+    {
+     "iconImage": "/assets/technology-page/materials.svg",
+     "label": "Materials",
+     "title": "Premium Material Stock",
+     "text": "Only original-source materials. Full traceability and shade verification on every block, disc, and ingot."
+    },
+    {
+     "iconImage": "/assets/technology-page/quality.svg",
+     "label": "Quality",
+     "title": "QC & Calibration",
+     "text": "Three documented quality checkpoints per case. Weekly calibration of all scanners and mills."
+    }
+   ]
+  },
+  "process": {
+   "eyebrow": "Digital Workflow",
+   "titleHtml": "From scan to smile,<br><i>in five clear steps.</i>",
+   "text": "Every case follows the same documented path. You always know exactly where your restoration is in the lab.",
+   "steps": [
+    {
+     "iconImage": "/assets/technology-page/step-scan.svg",
+     "title": "Scan",
+     "text": "Upload an intraoral scan or send an impression. Open STL from any major scanner."
+    },
+    {
+     "iconImage": "/assets/technology-page/step-design.svg",
+     "title": "Design",
+     "text": "A senior designer drafts the restoration in software."
+    },
+    {
+     "iconImage": "/assets/technology-page/step-approval.svg",
+     "title": "Approval",
+     "text": "Review the design and sign off or request adjustments before we manufacture."
+    },
+    {
+     "iconImage": "/assets/technology-page/step-manufacturing.svg",
+     "title": "Manufacturing",
+     "text": "Six-axis milling, 3D printing, layering, and three documented QC checkpoints."
+    },
+    {
+     "iconImage": "/assets/technology-page/step-delivery.svg",
+     "title": "Delivery",
+     "text": "Sterile-packed delivery to your clinic, with follow-up after seating."
+    }
+   ]
+  },
+  "qualityControl": {
+   "eyebrow": "Quality Control",
+   "titleHtml": "Three checkpoints,<br><i>documented on every case.</i>",
+   "items": [
+    {
+     "title": "Design QC",
+     "text": "Senior CAD designer reviews margin definition, occlusal contacts, and contour before milling. 3D preview signed off."
+    },
+    {
+     "title": "Post-mill QC",
+     "text": "Marginal fit measured under microscope at 10x. Internal adaptation checked against verified model."
+    },
+    {
+     "title": "Pre-dispatch QC",
+     "text": "Shade verified under D65 daylight. Contact strength, surface polish, and packaging signed by QC lead."
+    }
+   ]
+  },
+  "guidance": {
+   "eyebrow": "Guidance & Support",
+   "titleHtml": "Get the best<br><i>from every case.</i>",
+   "items": [
+    {
+     "iconImage": "/assets/technology-page/scan.svg",
+     "title": "Scanning best practice",
+     "text": "Keep the field dry, capture margins last, and avoid scan jumps. We accept scans from all scanners."
+    },
+    {
+     "iconImage": "/assets/technology-page/file.svg",
+     "title": "File formats we accept",
+     "text": "Open STL and PLY from any scanner, plus a completed Rx. No proprietary lock-in. Send what your system exports."
+    },
+    {
+     "iconImage": "/assets/technology-page/shade.svg",
+     "title": "Communicating shade",
+     "text": "Send shade photos under D65 daylight with a tab in frame. Free try-in available for high-stakes aesthetic cases."
+    },
+    {
+     "iconImage": "/assets/technology-page/support.svg",
+     "title": "Direct technician support",
+     "text": "Talk to the technician handling your case, not a call centre. Reach us by phone, email, or the portal chat."
+    }
+   ],
+   "primaryButton": "Contact a Technician ↗",
+   "primaryButtonLink": "/contact.html#start",
+   "secondaryButton": "Read the FAQ",
+   "secondaryButtonLink": "/faq.html"
+  },
+  "showCaseForm": true
+ },
+ "page:education": {
+  "seo": {
+   "title": "Education | Al Najah Dental Lab",
+   "description": ""
+  },
+  "hero": {
+   "kicker": "Resources & Support",
+   "title": "Practical guidance for every case.",
+   "textHtml": "Practical guidance for clinicians, how to submit a case, what to include,<br>and how to get the best result from every restoration."
+  },
+  "steps": {
+   "kicker": "How to Submit a Case",
+   "titleHtml": "Four steps,<br><i>chairside to delivery.</i>",
+   "items": [
+    {
+     "iconImage": "/assets/education-page/scan.svg",
+     "title": "Prepare the scan",
+     "text": "Capture a clean full-arch scan with clear margins and a bite registration. Add retracted + natural smile photos for aesthetic cases."
+    },
+    {
+     "iconImage": "/assets/education-page/upload.svg",
+     "title": "Upload or send",
+     "text": "Drop open STL files into our partner portal, or arrange impression pickup on our daily Middle East courier route."
+    },
+    {
+     "iconImage": "/assets/education-page/review.svg",
+     "title": "Review the design",
+     "text": "Receive a 3D Exceed preview within 24 hours. Approve or request adjustments before manufacturing begins."
+    },
+    {
+     "iconImage": "/assets/education-page/receive.svg",
+     "title": "Receive the case",
+     "text": "Sterile-packed delivery with a signed QC card. We follow up after seating to confirm fit and function."
+    }
+   ]
+  },
+  "include": {
+   "kicker": "What to Include",
+   "titleHtml": "Get it right<br><i>the first time.</i>",
+   "items": [
+    {
+     "title": "Required with every case",
+     "points": [
+      "Full upper & lower scan",
+      "Bite registration",
+      "Completed Rx form",
+      "Shade photos (aesthetic cases)"
+     ]
+    },
+    {
+     "title": "Supported scanners",
+     "points": [
+      "We support all scanners."
+     ]
+    },
+    {
+     "title": "Turnaround at a glance",
+     "points": [
+      "Individual crown  3 days",
+      "Full-arch / aesthetic  5–7 days",
+      "Rush service  24–48 hours",
+      "Same-day zones  Dubai & Riyadh"
+     ]
+    }
+   ]
+  },
+  "guidance": {
+   "kicker": "Guidance & Support",
+   "titleHtml": "Get the best<br><i>from every case.</i>",
+   "items": [
+    {
+     "iconImage": "/assets/education-page/scan.svg",
+     "title": "Scanning best practice",
+     "text": "Keep the field dry, capture margins last, and avoid scan jumps. We accept TRIOS, Medit, iTero, Primescan, and Carestream exports."
+    },
+    {
+     "iconImage": "/assets/education-page/review.svg",
+     "title": "File formats we accept",
+     "text": "Open STL and PLY from any scanner, plus a completed Rx. No proprietary lock-in. Send what your system exports."
+    },
+    {
+     "iconImage": "/assets/education-page/shade.svg",
+     "title": "Communicating shade",
+     "text": "Send shade photos under D65 daylight with a tab in frame. Free try-in available for high-stakes aesthetic cases."
+    },
+    {
+     "iconImage": "/assets/education-page/support.svg",
+     "title": "Direct technician support",
+     "text": "Talk to the technician handling your case, not a call centre. Reach us by phone, email, or the portal chat."
+    }
+   ],
+   "primaryButton": "Start a Case",
+   "primaryButtonLink": "#start",
+   "secondaryButton": "Read the FAQ",
+   "secondaryButtonLink": "/faq.html"
+  },
+  "showCaseForm": true
+ },
+ "page:cases": {
+  "seo": {
+   "title": "Gallery | Al Najah Dental Lab",
+   "description": ""
+  },
+  "hero": {
+   "eyebrow": "Our Craft",
+   "title": "Precision you can see, case by case.",
+   "text": "Recent restorations from across the lab."
+  },
+  "allFilter": "All",
+  "_note": "Filter buttons above the gallery. “category” must match the category of the case studies (Lists → Case studies).",
+  "filters": [
+   {
+    "category": "fixed",
+    "label": "Fixed"
+   },
+   {
+    "category": "implants",
+    "label": "Implants"
+   },
+   {
+    "category": "aesthetic",
+    "label": "Aesthetic"
+   },
+   {
+    "category": "removable",
+    "label": "Removable"
+   },
+   {
+    "category": "orthodontic",
+    "label": "Orthodontic"
+   }
+  ],
+  "showCaseForm": true
+ },
+ "page:case-study": {
+  "_note": "Headings shared by every case-study page. Each case’s own text and photo are under Lists → Case studies.",
+  "backText": "← Back to case studies",
+  "overviewEyebrow": "Case Overview",
+  "overviewTitle": "Precision built around the patient.",
+  "overviewText": "This representative case study demonstrates the collaborative planning, material control, and documented quality checks behind every Al Najah Dental Lab restoration. The clinical details are placeholder content ready for your final case notes.",
+  "factLabels": {
+   "restoration": "Restoration",
+   "material": "Material",
+   "workflow": "Workflow",
+   "turnaround": "Turnaround",
+   "shade": "Shade"
+  },
+  "challengeEyebrow": "The Challenge",
+  "challengeTitle": "Clinical brief",
+  "solutionEyebrow": "Our Approach",
+  "solutionTitle": "Laboratory solution",
+  "processEyebrow": "Documented Workflow",
+  "processTitleHtml": "From scan to final<br><i>with clarity at every step.</i>",
+  "processSteps": [
+   "Case intake & clinical review",
+   "Digital design & clinician approval",
+   "Precision manufacturing",
+   "Characterization & finishing",
+   "Final quality control"
+  ],
+  "nextLabel": "Next case study",
+  "showCaseForm": true
+ },
+ "page:faq": {
+  "seo": {
+   "title": "FAQ | Al Najah Dental Lab",
+   "description": ""
+  },
+  "hero": {
+   "eyebrow": "FAQ",
+   "title": "Questions, answered by master technician.",
+   "textHtml": "The most common things clinicians ask before their first case. If yours is not <br>here, reach out and we will respond within one business day."
+  },
+  "groups": [
+   {
+    "title": "Submitting Cases",
+    "questions": [
+     {
+      "question": "How do I submit a case?",
+      "answer": "You can submit cases three ways: upload digital scans (STL/PLY) through our partner portal, send physical impressions via our daily courier route, or schedule a hand-delivery from our local team in Dubai, Riyadh, or Doha."
+     },
+     {
+      "question": "What files do you need with a digital scan?",
+      "answer": "Please include open STL or PLY files, a completed prescription, bite registration, and shade photographs for aesthetic cases."
+     },
+     {
+      "question": "Do you accept open STL files from any scanner?",
+      "answer": "Yes. We accept open STL and PLY files from all major intraoral scanner systems."
+     },
+     {
+      "question": "Can I send physical impressions if I do not have a scanner?",
+      "answer": "Yes. Physical impressions can be collected through our courier route or delivered directly to the lab."
+     }
+    ]
+   },
+   {
+    "title": "Turnaround & Logistics",
+    "questions": [
+     {
+      "question": "What is your average turnaround time?",
+      "answer": "Individual crown cases average three business days; full-arch and aesthetic cases typically take five to seven business days."
+     },
+     {
+      "question": "Do you offer same-day or next-day service?",
+      "answer": "Rush service is available for suitable cases, subject to technical review and capacity."
+     },
+     {
+      "question": "How are completed cases delivered?",
+      "answer": "Cases are sterile-packed and delivered to your clinic with a signed quality-control card."
+     }
+    ]
+   },
+   {
+    "title": "Materials & Quality",
+    "questions": [
+     {
+      "question": "What materials do you use?",
+      "answer": "We use original-source certified systems including Ivoclar e.max, KATANA Zirconia, 3M Lava Plus, and Vita materials."
+     },
+     {
+      "question": "How is shade matching handled?",
+      "answer": "Shade is verified under D65 daylight; high-stakes aesthetic cases can include photographs, custom shade guidance, and a try-in."
+     },
+     {
+      "question": "What quality control happens before delivery?",
+      "answer": "Every case passes design, post-mill, and pre-dispatch quality checks before it leaves the lab."
+     }
+    ]
+   },
+   {
+    "title": "Pricing & Payment",
+    "questions": [
+     {
+      "question": "How is pricing structured?",
+      "answer": "Pricing is based on restoration type, material, complexity, and turnaround requirements. Contact us for the current laboratory price list."
+     },
+     {
+      "question": "Do you offer credit terms?",
+      "answer": "Credit terms may be arranged for approved clinic partners. Our team can discuss the available options with you."
+     },
+     {
+      "question": "What happens if a remake is needed?",
+      "answer": "We review the case with your clinician, identify the cause, and agree the quickest appropriate remake path."
+     }
+    ]
+   }
+  ],
+  "showCaseForm": true
+ },
+ "page:contact": {
+  "seo": {
+   "title": "Contact Us | Al Najah Dental Lab",
+   "description": ""
+  },
+  "_note": "Phone, WhatsApp, email, address and hours are under Clinic details.",
+  "hero": {
+   "eyebrow": "Contact Us",
+   "title": "Get in touch",
+   "textHtml": "Reach out for a partnership conversation, a price list, or just to talk <br>through a tricky case. We respond fast."
+  },
+  "mapNoteTitle": "Find Us",
+  "mapNoteHtml": "Al Najah Dental Lab<br>Mr. Juma Mubarak Juma Salem Building,<br>9th floor, Abu Dhabi, United Arab Emirates.",
+  "directionsButton": "Get Directions ↗",
+  "showCaseForm": true
+ },
+ "collection:cases": {
+  "_note": "Each case study gets its own page at /case-study.html?case=<id>. They also fill the Gallery page and the moving photo strip on the home page.",
+  "items": [
+   {
+    "id": "anterior-veneers",
+    "title": "Anterior Lithium Disilicate Veneers",
+    "category": "aesthetic",
+    "categoryLabel": "Aesthetic",
+    "image": "/assets/cases-page/updated-anterior-20261006.webp",
+    "restoration": "8",
+    "material": "Lithium disilicate",
+    "workflow": "Digital scan · Pressed ceramic",
+    "turnaround": "7 working days",
+    "shade": "BL3 / custom layering",
+    "challenge": "Create a brighter, more harmonious smile while preserving healthy tooth structure and the patient’s natural character.",
+    "solution": "Eight minimally prepared lithium disilicate veneers were digitally designed, pressed, and individually layered for controlled translucency."
+   },
+   {
+    "id": "full-arch-zirconia",
+    "title": "Single Full-Arch Zirconia, Screw-Retained - Cemented",
+    "category": "implants",
+    "categoryLabel": "Implants",
+    "image": "/assets/cases-page/updated-full-arch-20261006.webp",
+    "restoration": "12",
+    "material": "Multilayer zirconia",
+    "workflow": "Scan bodies · CAD/CAM",
+    "turnaround": "10 working days",
+    "shade": "A2 / gingival custom",
+    "challenge": "Restore a fully edentulous arch with stable function, cleansable contours, and natural-looking transition zones.",
+    "solution": "A verification-jig workflow and approved PMMA prototype informed a monolithic zirconia final with layered gingival characterization."
+   },
+   {
+    "id": "posterior-crowns",
+    "title": "Anterior and Posterior Crown and Bridge",
+    "category": "fixed",
+    "categoryLabel": "Fixed",
+    "image": "/assets/cases-page/updated-posterior-20261006.webp",
+    "restoration": "4",
+    "material": "High-translucency zirconia",
+    "workflow": "Intraoral scan · Milled",
+    "turnaround": "4 working days",
+    "shade": "A3",
+    "challenge": "Deliver durable posterior restorations with reliable contacts and minimal chairside occlusal adjustment.",
+    "solution": "Four monolithic zirconia crowns were designed from a fully digital impression and finished with subtle external staining."
+   },
+   {
+    "id": "digital-denture",
+    "title": "Full dentures and partial, orthodontic appliances",
+    "category": "removable",
+    "categoryLabel": "Removable",
+    "image": "/assets/cases-page/updated-denture-20261006.webp",
+    "restoration": "Full dentures and partial",
+    "material": "Milled PMMA base",
+    "workflow": "Digital impression · Try-in",
+    "turnaround": "8 working days",
+    "shade": "A2 / natural gingiva",
+    "challenge": "Improve retention, phonetics, and facial support for a long-term denture wearer with an unstable existing prosthesis.",
+    "solution": "The approved digital try-in was carried through to a milled base and premium teeth, preserving the verified tooth position."
+   },
+   {
+    "id": "implant-bridge",
+    "title": "Implant-Supported Bridge",
+    "category": "implants",
+    "categoryLabel": "Implants",
+    "image": "/assets/cases-page/updated-implant-bridge-20261006.webp",
+    "restoration": "6",
+    "material": "Zirconia / titanium",
+    "workflow": "Scan body · Verification model",
+    "turnaround": "8 working days",
+    "shade": "A2",
+    "challenge": "Replace a posterior span with passive implant fit and a cleansable emergence profile.",
+    "solution": "A screw-retained zirconia bridge was milled over a titanium interface and verified on a printed master model."
+   },
+   {
+    "id": "smile-design",
+    "title": "Veneer Smile Design",
+    "category": "aesthetic",
+    "categoryLabel": "Aesthetic",
+    "image": "/assets/cases-page/updated-smile-design-20261006.webp",
+    "restoration": "10",
+    "material": "Lithium disilicate",
+    "workflow": "DSD · Mock-up · Pressed",
+    "turnaround": "9 working days",
+    "shade": "BL4",
+    "challenge": "Correct proportion and incisal display while keeping the final result soft and age appropriate.",
+    "solution": "Facially driven planning, a printed mock-up, and ten hand-finished veneers translated the approved design into ceramic."
+   },
+   {
+    "id": "layered-crowns",
+    "title": "Layered Ceramic Crowns",
+    "category": "fixed",
+    "categoryLabel": "Fixed",
+    "image": "/assets/cases-page/updated-layered-crowns-20261006.webp",
+    "restoration": "3",
+    "material": "Layered zirconia",
+    "workflow": "Digital design · Hand layer",
+    "turnaround": "7 working days",
+    "shade": "Custom shade map",
+    "challenge": "Match three anterior crowns to adjacent natural teeth with complex internal character.",
+    "solution": "Zirconia frameworks were cut back and layered by hand using clinical photography and a custom shade map."
+   },
+   {
+    "id": "clear-aligners",
+    "title": "Clear Aligner Series",
+    "category": "orthodontic",
+    "categoryLabel": "Orthodontic",
+    "image": "/assets/cases-page/updated-aligner-20261006.webp",
+    "restoration": "24 stages",
+    "material": "Multilayer aligner foil",
+    "workflow": "Scan · Setup · 3D print",
+    "turnaround": "6 working days",
+    "shade": "Clear",
+    "challenge": "Resolve mild crowding and improve arch form through a conservative, staged movement plan.",
+    "solution": "A 24-stage setup with programmed attachments and two refinement checkpoints supported predictable tracking."
+   },
+   {
+    "id": "maryland-bridge",
+    "title": "Maryland Bridge Restoration",
+    "category": "fixed",
+    "categoryLabel": "Fixed",
+    "image": "/assets/cases-page/updated-maryland-20261006.webp",
+    "restoration": "1 pontic",
+    "material": "Layered zirconia",
+    "workflow": "Digital scan · Milled",
+    "turnaround": "6 working days",
+    "shade": "A1",
+    "challenge": "Replace a missing lateral incisor with a conservative solution and discreet palatal retention.",
+    "solution": "A single-wing zirconia framework was digitally positioned and layered to blend into the anterior smile line."
+   },
+   {
+    "id": "partial-framework",
+    "title": "Cast Partial Framework",
+    "category": "removable",
+    "categoryLabel": "Removable",
+    "image": "/assets/cases-page/updated-partial-20261006.webp",
+    "restoration": "Lower",
+    "material": "Cobalt chrome",
+    "workflow": "Digital survey · Cast",
+    "turnaround": "7 working days",
+    "shade": "Metal framework",
+    "challenge": "Provide stable bilateral support while maintaining a slim, comfortable lingual profile.",
+    "solution": "The cobalt-chrome framework was digitally surveyed, printed in resin, cast, finished, and fit-checked on the master model."
+   },
+   {
+    "id": "feldspathic-veneers",
+    "title": "Feldspathic Layered Veneers",
+    "category": "aesthetic",
+    "categoryLabel": "Aesthetic",
+    "image": "/assets/cases-page/updated-veneers-20261006.webp",
+    "restoration": "6",
+    "material": "Feldspathic ceramic",
+    "workflow": "Wax-up · Refractory layer",
+    "turnaround": "8 working days",
+    "shade": "A1 / translucent",
+    "challenge": "Close minor spaces and refine incisal form with the most conservative ceramic thickness possible.",
+    "solution": "Six refractory-die feldspathic veneers were layered for enamel-like depth with highly controlled margins."
+   },
+   {
+    "id": "custom-abutments",
+    "title": "Custom Titanium Abutments",
+    "category": "implants",
+    "categoryLabel": "Implants",
+    "image": "/assets/cases-page/updated-abutments-20261006.webp",
+    "restoration": "2",
+    "material": "Grade 5 titanium",
+    "workflow": "Scan body · CAD/CAM",
+    "turnaround": "5 working days",
+    "shade": "Titanium",
+    "challenge": "Create ideal restorative support where implant angulation compromised the emergence path.",
+    "solution": "Two patient-specific titanium abutments were digitally designed with tissue-supporting contours and verified clearances."
+   }
+  ]
+ },
+ "global:header": {
+  "logo": "/assets/icons/logo-stacked.png",
+  "links": [
+   {
+    "label": "Home",
+    "href": "/"
+   },
+   {
+    "label": "About Us",
+    "href": "/about.html"
+   },
+   {
+    "label": "Products & Services",
+    "href": "/services.html"
+   },
+   {
+    "label": "Technology",
+    "href": "/technology.html"
+   },
+   {
+    "label": "Education",
+    "href": "/education.html"
+   },
+   {
+    "label": "Gallery",
+    "href": "/cases.html"
+   },
+   {
+    "label": "FAQ",
+    "href": "/faq.html"
+   },
+   {
+    "label": "Contact Us",
+    "href": "/contact.html"
+   }
+  ],
+  "orderButton": "Order Now",
+  "menuButton": "Menu",
+  "closeButton": "Close",
+  "whatsappButtonLabel": "Chat with Al Najah Dental Lab on WhatsApp"
+ },
+ "global:footer": {
+  "logo": "/assets/icons/logo-stacked.png",
+  "tagline": "The Silent Art Behind Every Confident Smile",
+  "columns": [
+   {
+    "title": "Company",
+    "links": [
+     {
+      "label": "About Us",
+      "href": "/about.html"
+     },
+     {
+      "label": "Gallery",
+      "href": "/cases.html"
+     },
+     {
+      "label": "Digital Workflow",
+      "href": "/technology.html"
+     },
+     {
+      "label": "Contact",
+      "href": "/contact.html"
+     }
+    ]
+   },
+   {
+    "title": "Services",
+    "links": [
+     {
+      "label": "Fixed Prosthetics",
+      "href": "/services.html"
+     },
+     {
+      "label": "Implant Solutions",
+      "href": "/services.html"
+     },
+     {
+      "label": "Aesthetics",
+      "href": "/services.html"
+     },
+     {
+      "label": "Digital Dentistry",
+      "href": "/technology.html"
+     }
+    ]
+   }
+  ],
+  "newsletterTitle": "Stay informed",
+  "newsletterText": "Updates on digital dentistry, new capabilities, and clinical insights.",
+  "newsletterPlaceholder": "Email address",
+  "newsletterButton": "Join",
+  "copyright": "© 2026 Al Najah Dental Lab. All rights reserved.",
+  "bottomLinks": [
+   {
+    "label": "Privacy",
+    "href": ""
+   },
+   {
+    "label": "Terms",
+    "href": ""
+   }
+  ],
+  "backToTop": "Back to top"
+ },
+ "global:case-form": {
+  "_note": "The “Start a Case” box shown near the bottom of most pages.",
+  "eyebrow": "Start a Case",
+  "titleHtml": "Send us your<br>next case.",
+  "text": "Partner with Al Najah Dental Lab for precision restorations and end-to-end case support. Submit a brief request, our team responds within one business day.",
+  "button": "Start a Case",
+  "buttonLink": "/contact.html",
+  "formEyebrow": "[ Case Request ]",
+  "nameLabel": "Your name *",
+  "namePlaceholder": "Dr. Full Name",
+  "emailLabel": "Email *",
+  "emailPlaceholder": "you@clinic.com",
+  "clinicLabel": "Clinic",
+  "clinicPlaceholder": "Clinic name",
+  "phoneLabel": "Contact number *",
+  "phonePlaceholder": "Contact number",
+  "serviceLabel": "Case type",
+  "servicePlaceholder": "Select service",
+  "serviceOptions": [
+   "Fixed Prosthetics",
+   "Implant Solutions"
+  ],
+  "submitButton": "Submit Case Request",
+  "note": "We will contact you for your case.",
+  "messages": {
+   "sending": "Sending…",
+   "caseSent": "Your case request was sent successfully. Thank you!",
+   "newsletterSent": "Your newsletter request was sent successfully. Thank you!",
+   "tooMany": "Too many requests. Please wait 10 minutes before trying again, or email info@alnajahlab.com.",
+   "invalid": "Please check your name, email and phone number, then try again.",
+   "unavailable": "Our email service is temporarily unavailable. Please try again later or email info@alnajahlab.com.",
+   "failed": "The website could not process your request. Please email info@alnajahlab.com.",
+   "timeout": "Sending took longer than expected. Delivery is unconfirmed; please contact info@alnajahlab.com before resubmitting.",
+   "offline": "Unable to reach the website. Check your connection and try again, or email info@alnajahlab.com."
+  }
+ },
+ "settings:site": {
+  "phone": "+97125587947",
+  "phoneLabel": "Landline",
+  "whatsapp": "+971 52 777 0075",
+  "whatsappLabel": "WhatsApp",
+  "email": "info@alnajahlab.com",
+  "emailLabel": "Email",
+  "address": "Mr. Juma Mubarak Juma Salem Building, 9th floor, Abu Dhabi, United Arab Emirates.",
+  "addressLabel": "Visit us",
+  "hours": "Sunday to Friday, 09:00 – 20:00",
+  "hoursLabel": "Opening hours",
+  "mapQuery": "Al Najah Dental Lab, Mr. Juma Mubarak Juma Salem Building, Abu Dhabi, United Arab Emirates",
+  "socials": [
+   {
+    "name": "instagram",
+    "url": ""
+   },
+   {
+    "name": "linkedin",
+    "url": ""
+   },
+   {
+    "name": "facebook",
+    "url": ""
+   }
+  ],
+  "siteName": "Al Najah Dental Lab"
+ }
+}
