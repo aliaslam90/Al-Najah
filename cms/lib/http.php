@@ -19,6 +19,7 @@ function json_out($data, int $status = 200): never {
 }
 
 function security_headers(): void {
+    header_remove('X-Powered-By');
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
     header('Referrer-Policy: same-origin');

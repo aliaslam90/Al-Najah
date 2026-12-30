@@ -61,6 +61,6 @@ export function focusText(text: string, root: HTMLElement | null, tries = 8) {
   if (!el) { if (tries > 0) setTimeout(() => focusText(text, root, tries - 1), 120); return }
   el.scrollIntoView({ behavior: 'smooth', block: 'center' })
   el.focus({ preventScroll: true })
-  el.classList.add('ring-4', 'ring-amber-300')
-  setTimeout(() => el.classList.remove('ring-4', 'ring-amber-300'), 2200)
+  el.classList.add('ring-4', 'ring-neutral-400')
+  setTimeout(() => el.classList.remove('ring-4', 'ring-neutral-400'), 2200)
 }

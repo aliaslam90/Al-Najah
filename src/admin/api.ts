@@ -3,11 +3,12 @@
 export type Role = 'admin' | 'editor'
 export interface User { id: number; email: string; name: string; role: Role; totpEnabled: boolean }
 export interface DocSummary { key: string; updatedAt: string; publishedAt: string | null; hasUnpublished: boolean }
-export interface Doc extends DocSummary { draft: unknown; published: unknown }
+export interface Doc extends DocSummary { rev?: string; draft: unknown; published: unknown }
 export interface Media { id: number; url: string; name: string; width: number; height: number; bytes: number; kind?: 'image' | 'video'; altEn: string; altAr: string; createdAt: string }
 export type InboxKind = 'case' | 'newsletter'
 export interface InboxItem { id: number; kind: InboxKind; name: string; email: string; phone: string; summary: string; fields: Record<string, string>; fileName: string | null; status: 'new' | 'done'; emailSent: boolean; createdAt: string }
 export type InboxCounts = Record<InboxKind, number>
+export interface Integrity { at: string; available: boolean; checked: number; issues: { type: 'changed' | 'missing' | 'added'; file: string; approvable?: boolean }[] }
 export interface Revision { id: number; note: string; createdAt: string; by: string }
 
 const BASE = '/cms/api'
@@ -49,11 +50,12 @@ export const api = {
   setup: (token: string, password: string) => request('POST', '/auth/setup', { token, password }),
   changePassword: (current: string, password: string) => request('POST', '/auth/password', { current, password }),
   enroll2fa: () => request<{ secret: string; uri: string }>('POST', '/auth/2fa/enroll'),
-  confirm2fa: (code: string) => request('POST', '/auth/2fa/confirm', { code }),
+  confirm2fa: (code: string) => request<{ recoveryCodes: string[] }>('POST', '/auth/2fa/confirm', { code }),
+  newRecoveryCodes: (code: string) => request<{ recoveryCodes: string[] }>('POST', '/auth/2fa/recovery', { code }),
 
   docs: () => request<{ docs: DocSummary[] }>('GET', '/docs'),
   doc: (key: string) => request<{ doc: Doc | null }>('GET', '/docs/' + encodeURIComponent(key)),
-  saveDraft: (key: string, data: unknown) => request<{ doc: Doc }>('PUT', '/docs/' + encodeURIComponent(key), { data }),
+  saveDraft: (key: string, data: unknown, rev?: string) => request<{ doc: Doc }>('PUT', '/docs/' + encodeURIComponent(key), { data, rev }),
   publish: (keys?: string[], note = '') => request<{ published: string[] }>('POST', '/publish', keys ? { keys, note } : { note }),
   revisions: (key: string) => request<{ revisions: Revision[] }>('GET', '/revisions/' + encodeURIComponent(key)),
   restore: (id: number) => request<{ restored: string }>('POST', `/revisions/${id}/restore`),
@@ -72,5 +74,8 @@ export const api = {
   inboxStatus: (id: number, status: 'new' | 'done') => request('PATCH', `/inbox/${id}`, { status }),
   inboxDelete: (id: number) => request('DELETE', `/inbox/${id}`),
   inboxFileUrl: (id: number) => `${BASE}/inbox/${id}/file`,
+  integrity: () => request<Integrity>('GET', '/integrity'),
+  integrityScan: () => request<Integrity>('POST', '/integrity/scan'),
+  integrityApprove: () => request<Integrity>('POST', '/integrity/approve'),
   audit: () => request<{ entries: any[] }>('GET', '/audit'),
 }

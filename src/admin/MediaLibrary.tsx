@@ -32,7 +32,7 @@ function UploadButton({ onUploaded, kind }: { onUploaded: (m: Media) => void; ki
   return (
     <>
       <input ref={ref} type="file" accept={kind === 'video' ? 'video/mp4' : kind === 'image' ? 'image/jpeg,image/png,image/webp' : 'image/jpeg,image/png,image/webp,video/mp4'} multiple hidden onChange={(e) => onFiles(e.target.files)} />
-      <button type="button" disabled={busy} onClick={() => ref.current?.click()} className="inline-flex items-center gap-2 rounded-md bg-[#153c35] px-4 py-2 text-sm font-medium text-white hover:bg-[#153c35]/90 disabled:opacity-60">
+      <button type="button" disabled={busy} onClick={() => ref.current?.click()} className="inline-flex items-center gap-2 rounded-md bg-[#1a1a1a] px-4 py-2 text-sm font-medium text-white hover:bg-[#1a1a1a]/90 disabled:opacity-60">
         <Upload size={16} /> {busy ? 'Uploading…' : kind === 'video' ? 'Upload video' : kind === 'image' ? 'Upload image' : 'Upload'}
       </button>
     </>
@@ -48,7 +48,7 @@ export function MediaLibraryPage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#153c35]">Media library</h1>
+          <h1 className="text-2xl font-semibold text-[#1a1a1a]">Media library</h1>
           <p className="text-sm text-slate-500">Images (JPEG, PNG or WebP, up to 10 MB) and videos (MP4, up to 60 MB).</p>
         </div>
         <UploadButton onUploaded={(m) => setItems((x) => [m, ...x])} />
@@ -58,7 +58,7 @@ export function MediaLibraryPage() {
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {items.map((m) => (
-            <button key={m.id} type="button" onClick={() => setSel(m)} className="group overflow-hidden rounded-lg border bg-white text-left hover:ring-2 hover:ring-[#153c35]/30">
+            <button key={m.id} type="button" onClick={() => setSel(m)} className="group overflow-hidden rounded-lg border bg-white text-left hover:ring-2 hover:ring-[#1a1a1a]/30">
               <Thumb m={m} className="aspect-[4/3] w-full bg-slate-50 object-cover" />
               <div className="truncate px-2 py-1.5 text-xs text-slate-600">{m.name || m.url.split('/').pop()}</div>
             </button>
@@ -95,7 +95,7 @@ function MediaDetails({ media, onClose, onSaved, onDeleted }: { media: Media; on
             if (!confirm('Delete this file permanently?')) return
             try { await api.deleteMedia(media.id); toast.success('Deleted'); onDeleted() } catch (e: any) { toast.error(e.message) }
           }}><Trash2 size={15} /> Delete</button>
-          <button className="rounded-md bg-[#153c35] px-4 py-2 text-sm text-white" onClick={async () => {
+          <button className="rounded-md bg-[#1a1a1a] px-4 py-2 text-sm text-white" onClick={async () => {
             try { onSaved((await api.updateMedia(media.id, altEn, altAr)).media); toast.success('Saved') } catch (e: any) { toast.error(e.message) }
           }}>Save</button>
         </div>
@@ -118,9 +118,9 @@ export function MediaPicker({ onPick, onClose, kind = 'image' }: { onPick: (url:
           {loading ? <p className="text-slate-500">Loading…</p> : items.length === 0 ? <p className="p-8 text-center text-slate-500">{kind === 'video' ? 'Upload a video to use it here.' : 'Upload an image to use it here.'}</p> : (
             <div className="grid grid-cols-3 gap-3 md:grid-cols-5">
               {items.map((m) => (
-                <button key={m.id} type="button" onClick={() => onPick(m.url)} className="group relative overflow-hidden rounded-lg border hover:ring-2 hover:ring-[#153c35]">
+                <button key={m.id} type="button" onClick={() => onPick(m.url)} className="group relative overflow-hidden rounded-lg border hover:ring-2 hover:ring-[#1a1a1a]">
                   <Thumb m={m} className="aspect-square w-full object-cover" />
-                  <span className="absolute right-1 top-1 hidden rounded-full bg-[#153c35] p-1 text-white group-hover:block"><Check size={12} /></span>
+                  <span className="absolute right-1 top-1 hidden rounded-full bg-[#1a1a1a] p-1 text-white group-hover:block"><Check size={12} /></span>
                 </button>
               ))}
             </div>

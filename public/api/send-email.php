@@ -3,6 +3,7 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+header_remove('X-Powered-By');
 function respond($code, $success, $message) {
     http_response_code($code);
     echo json_encode(['success' => $success, 'message' => $message]);
@@ -13,7 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 16384) respond(413, false, 'Request too large.');
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin && !in_array(strtolower(parse_url($origin, PHP_URL_HOST) ?? ''), ['alnajah-tdl.net', 'www.alnajah-tdl.net', 'alnajahlab.com', 'www.alnajahlab.com'], true)) {
+// Allow this website itself (whatever address it runs on, e.g. beta) and the known domains
+$originHost = strtolower((string)parse_url($origin, PHP_URL_HOST));
+$ownHost = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+if ($origin && $originHost !== $ownHost && !in_array($originHost, ['alnajah-tdl.net', 'www.alnajah-tdl.net', 'alnajahlab.com', 'www.alnajahlab.com'], true)) {
     respond(403, false, 'Origin not allowed.');
 }
 $data = json_decode(file_get_contents('php://input', false, null, 0, 16385), true);

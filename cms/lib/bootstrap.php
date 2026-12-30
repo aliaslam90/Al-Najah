@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const CMS_VERSION = 2;
+const CMS_VERSION = 4;
 
 function cms_config(): array {
     static $cfg = null;
@@ -45,8 +45,12 @@ function migrate(PDO $pdo): void {
     $str  = fn(int $n) => $sqlite ? 'TEXT' : "VARCHAR($n)";
     $opts = $sqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
 
-    $pdo->exec("CREATE TABLE IF NOT EXISTS cms_meta (k {$str(64)} PRIMARY KEY, v $text)$opts");
-    $ver = (int)($pdo->query("SELECT v FROM cms_meta WHERE k='version'")->fetchColumn() ?: 0);
+    // Normal requests only read here; tables are created or changed only when a new version is installed
+    try { $ver = (int)($pdo->query("SELECT v FROM cms_meta WHERE k='version'")->fetchColumn() ?: 0); }
+    catch (PDOException $e) {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS cms_meta (k {$str(64)} PRIMARY KEY, v $text)$opts");
+        $ver = 0;
+    }
     if ($ver >= CMS_VERSION) return;
 
     $tables = [
@@ -62,6 +66,8 @@ function migrate(PDO $pdo): void {
             ip {$str(64)} NOT NULL DEFAULT '', ua {$str(255)} NOT NULL DEFAULT '',
             created_at {$str(19)} NOT NULL, last_seen {$str(19)} NOT NULL, pending_2fa INTEGER NOT NULL DEFAULT 0)$opts",
         "CREATE TABLE IF NOT EXISTS login_attempts (id $id, ip {$str(64)} NOT NULL, email {$str(190)} NOT NULL, at {$str(19)} NOT NULL)$opts",
+        // One-time codes for signing in when the authenticator phone is lost (stored hashed)
+        "CREATE TABLE IF NOT EXISTS recovery_codes (id $id, user_id INTEGER NOT NULL, code_hash {$str(64)} NOT NULL, used_at {$str(19)} NULL)$opts",
         "CREATE TABLE IF NOT EXISTS content_docs (
             doc_key {$str(120)} PRIMARY KEY, draft $text NOT NULL, published $text NULL,
             updated_by INTEGER NULL, updated_at {$str(19)} NOT NULL, published_at {$str(19)} NULL)$opts",
@@ -91,6 +97,11 @@ function migrate(PDO $pdo): void {
             // MySQL < 8 has no IF NOT EXISTS for indexes; ignore "duplicate key name"
             $pdo->exec(str_replace('IF NOT EXISTS ', '', $sql));
         }
+    }
+    // Version 3: remember the last used 2FA code so it cannot be used twice
+    try { $pdo->query('SELECT totp_last_step FROM users LIMIT 1'); } catch (PDOException $e) {
+        try { $pdo->exec('ALTER TABLE users ADD COLUMN totp_last_step ' . ($sqlite ? 'INTEGER' : 'BIGINT') . ' NOT NULL DEFAULT 0'); }
+        catch (PDOException $e2) { $pdo->query('SELECT totp_last_step FROM users LIMIT 1'); } // another request added it first
     }
     $up = $sqlite ? "INSERT OR REPLACE INTO cms_meta (k, v) VALUES ('version', ?)"
                   : "REPLACE INTO cms_meta (k, v) VALUES ('version', ?)";

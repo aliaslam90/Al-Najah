@@ -47,7 +47,7 @@ export function InboxPage({ onCounts }: { onCounts: (c: InboxCounts) => void }) 
   return (
     <div className="max-w-6xl">
       <div className="mb-1 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-[#153c35]">Inbox</h1>
+        <h1 className="text-2xl font-semibold text-[#1a1a1a]">Inbox</h1>
         {!!items?.length && <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded-md border bg-white px-3 py-2 text-sm hover:bg-slate-50"><Download size={15} /> Download as Excel (CSV)</button>}
       </div>
       <p className="mb-5 text-sm text-slate-500">Everything visitors send from the website. Each one is also emailed to the clinic as before. Mark it as handled once someone has replied or called back.</p>
@@ -55,9 +55,9 @@ export function InboxPage({ onCounts }: { onCounts: (c: InboxCounts) => void }) 
       <div className="mb-4 flex flex-wrap gap-2">
         {KINDS.map(({ kind: k, label, icon: Icon }) => (
           <button key={k} onClick={() => { setKind(k); setOpen(null) }}
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium ${kind === k ? 'border-[#153c35] bg-[#153c35] text-white' : 'bg-white text-slate-700 hover:border-[#153c35]'}`}>
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium ${kind === k ? 'border-[#1a1a1a] bg-[#1a1a1a] text-white' : 'bg-white text-slate-700 hover:border-[#1a1a1a]'}`}>
             <Icon size={16} /> {label}
-            {counts[k] > 0 && <span className={`rounded-full px-2 text-xs ${kind === k ? 'bg-[#e3d3ad] text-[#153c35]' : 'bg-amber-400 text-white'}`}>{counts[k]} new</span>}
+            {counts[k] > 0 && <span className={`rounded-full px-2 text-xs ${kind === k ? 'bg-[#ffffff] text-[#1a1a1a]' : 'bg-[#1a1a1a] text-white'}`}>{counts[k]} new</span>}
           </button>
         ))}
       </div>
@@ -70,7 +70,7 @@ export function InboxPage({ onCounts }: { onCounts: (c: InboxCounts) => void }) 
             {list.map((it) => (
               <li key={it.id}>
                 <button onClick={() => setOpen(it)} className="flex w-full items-center gap-4 px-5 py-3 text-left hover:bg-slate-50">
-                  <span className={`size-2.5 shrink-0 rounded-full ${it.status === 'new' ? 'bg-amber-400' : 'bg-slate-200'}`} title={it.status === 'new' ? 'New' : 'Handled'} />
+                  <span className={`size-2.5 shrink-0 rounded-full ${it.status === 'new' ? 'bg-[#1a1a1a]' : 'bg-slate-200'}`} title={it.status === 'new' ? 'New' : 'Handled'} />
                   <span className="w-48 shrink-0 truncate font-medium text-slate-900">{it.name || '(no name)'}</span>
                   <span className="min-w-0 flex-1 truncate text-sm text-slate-600">{it.summary}</span>
                   {it.fileName && <FileText size={15} className="shrink-0 text-slate-400" />}
@@ -92,7 +92,7 @@ export function InboxPage({ onCounts }: { onCounts: (c: InboxCounts) => void }) 
         <div className="fixed inset-0 z-50 flex justify-end bg-black/30" onClick={() => setOpen(null)}>
           <div className="h-full w-full max-w-lg overflow-y-auto bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-1 flex items-start justify-between">
-              <h2 className="text-xl font-semibold text-[#153c35]">{open.name}</h2>
+              <h2 className="text-xl font-semibold text-[#1a1a1a]">{open.name}</h2>
               <button onClick={() => setOpen(null)}><X size={18} /></button>
             </div>
             <p className="mb-4 text-sm text-slate-500">{info.label.replace(/s$/, '')} · {when(open.createdAt)}</p>
@@ -100,7 +100,7 @@ export function InboxPage({ onCounts }: { onCounts: (c: InboxCounts) => void }) 
             <div className="mb-5 flex flex-wrap gap-2">
               {open.email && <a href={`mailto:${open.email}`} className="inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm hover:bg-slate-50"><Mail size={15} /> {open.email}</a>}
               {open.phone && <a href={`tel:${open.phone.replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm hover:bg-slate-50"><Phone size={15} /> {open.phone}</a>}
-              {open.fileName && <a href={api.inboxFileUrl(open.id)} className="inline-flex items-center gap-1 rounded-md border border-[#153c35] px-3 py-1.5 text-sm text-[#153c35] hover:bg-[#153c35]/5"><Download size={15} /> {open.fileName}</a>}
+              {open.fileName && <a href={api.inboxFileUrl(open.id)} className="inline-flex items-center gap-1 rounded-md border border-[#1a1a1a] px-3 py-1.5 text-sm text-[#1a1a1a] hover:bg-[#1a1a1a]/5"><Download size={15} /> {open.fileName}</a>}
             </div>
             <dl className="divide-y rounded-lg border text-sm">
               {Object.entries(open.fields).filter(([, v]) => v !== '').map(([k, v]) => (
@@ -112,7 +112,7 @@ export function InboxPage({ onCounts }: { onCounts: (c: InboxCounts) => void }) 
             </dl>
             <div className="mt-6 flex items-center justify-between">
               {open.status === 'new'
-                ? <button onClick={() => setStatus(open, 'done')} className="inline-flex items-center gap-1 rounded-md bg-[#153c35] px-4 py-2 text-sm font-medium text-white"><Check size={15} /> Mark as handled</button>
+                ? <button onClick={() => setStatus(open, 'done')} className="inline-flex items-center gap-1 rounded-md bg-[#1a1a1a] px-4 py-2 text-sm font-medium text-white"><Check size={15} /> Mark as handled</button>
                 : <button onClick={() => setStatus(open, 'new')} className="inline-flex items-center gap-1 rounded-md border px-4 py-2 text-sm"><RotateCcw size={15} /> Move back to new</button>}
               <button onClick={() => remove(open)} className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm text-red-600 hover:bg-red-50"><Trash2 size={15} /> Delete</button>
             </div>

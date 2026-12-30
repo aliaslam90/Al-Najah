@@ -80,14 +80,14 @@ export function DocEditor({ docKey, user, onChanged }: { docKey: string; user: U
 
   const save = async () => {
     setSaving(true)
-    try { const r = await api.saveDraft(docKey, data); r.doc.draft = withDefaults(docKey, r.doc.draft); setDoc(r.doc); setData(r.doc.draft as Json); forgetDoc(docKey); toast.success('Draft saved'); onChanged() }
+    try { const r = await api.saveDraft(docKey, data, doc?.rev); r.doc.draft = withDefaults(docKey, r.doc.draft); setDoc(r.doc); setData(r.doc.draft as Json); forgetDoc(docKey); toast.success('Draft saved'); onChanged() }
     catch (e: any) { toast.error(e.message) }
     finally { setSaving(false) }
   }
   const publish = async () => {
     setSaving(true)
     try {
-      if (dirty) { const r = await api.saveDraft(docKey, data); setDoc(r.doc); setData(r.doc.draft as Json) }
+      if (dirty) { const r = await api.saveDraft(docKey, data, doc?.rev); setDoc(r.doc); setData(r.doc.draft as Json) }
       await api.publish([docKey])
       toast.success('Published: live on the website now')
       forgetDoc(docKey); await load(); onChanged()
@@ -111,11 +111,11 @@ export function DocEditor({ docKey, user, onChanged }: { docKey: string; user: U
       <div className="sticky top-0 z-20 -mx-8 -mt-6 mb-6 border-b bg-white/95 px-8 pt-4 backdrop-blur">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
         <div>
-          <h1 className="text-2xl font-semibold text-[#153c35]">{info.title}</h1>
+          <h1 className="text-2xl font-semibold text-[#1a1a1a]">{info.title}</h1>
           <div className="mt-0.5 text-xs text-slate-500">
-            {dirty ? <span className="font-medium text-amber-600">You have changes that aren’t live yet: press Publish</span>
-              : doc.hasUnpublished ? <span className="font-medium text-amber-600">Draft saved, not live yet</span>
-              : <span className="text-emerald-600">Live on the website</span>}
+            {dirty ? <span className="font-medium text-neutral-900">You have changes that aren’t live yet: press Publish</span>
+              : doc.hasUnpublished ? <span className="font-medium text-neutral-900">Draft saved, not live yet</span>
+              : <span className="text-neutral-700">Live on the website</span>}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -123,15 +123,15 @@ export function DocEditor({ docKey, user, onChanged }: { docKey: string; user: U
           {info.path && <a href={info.path} target="_blank" rel="noopener" className="inline-flex items-center gap-1 rounded-md border px-3 py-2 text-sm hover:bg-slate-50"><ExternalLink size={15} /> View page</a>}
           <button onClick={() => setShowHistory(true)} className="inline-flex items-center gap-1 rounded-md border px-3 py-2 text-sm hover:bg-slate-50"><History size={15} /> History</button>
           {dirty && <button onClick={() => setData(doc.draft as Json)} className="inline-flex items-center gap-1 rounded-md border px-3 py-2 text-sm hover:bg-slate-50"><RotateCcw size={15} /> Undo changes</button>}
-          <button disabled={!dirty || saving || readOnly} onClick={save} className="inline-flex items-center gap-1 rounded-md border border-[#153c35] px-3 py-2 text-sm font-medium text-[#153c35] hover:bg-[#153c35]/5 disabled:opacity-40"><Save size={15} /> Save draft</button>
-          <button disabled={(!dirty && !doc.hasUnpublished) || saving || readOnly} onClick={publish} className="inline-flex items-center gap-1 rounded-md bg-[#153c35] px-4 py-2 text-sm font-medium text-white hover:bg-[#153c35]/90 disabled:opacity-40"><Send size={15} /> Publish</button>
+          <button disabled={!dirty || saving || readOnly} onClick={save} className="inline-flex items-center gap-1 rounded-md border border-[#1a1a1a] px-3 py-2 text-sm font-medium text-[#1a1a1a] hover:bg-[#1a1a1a]/5 disabled:opacity-40"><Save size={15} /> Save draft</button>
+          <button disabled={(!dirty && !doc.hasUnpublished) || saving || readOnly} onClick={publish} className="inline-flex items-center gap-1 rounded-md bg-[#1a1a1a] px-4 py-2 text-sm font-medium text-white hover:bg-[#1a1a1a]/90 disabled:opacity-40"><Send size={15} /> Publish</button>
         </div>
         </div>
         {asSections && (
           <nav className="-mx-8 -mb-px flex gap-1 overflow-x-auto border-t border-slate-200 px-8">
             {sections.map((k, i) => (
               <button key={k} onClick={() => { setTab(k); window.scrollTo({ top: 0 }) }}
-                className={`whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium ${current === k ? 'border-[#153c35] text-[#153c35]' : 'border-transparent text-slate-500 hover:text-[#153c35]'}`}>
+                className={`whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium ${current === k ? 'border-[#1a1a1a] text-[#1a1a1a]' : 'border-transparent text-slate-500 hover:text-[#1a1a1a]'}`}>
                 {i + 1}. {sectionInfo(docKey, k).title}
               </button>
             ))}
@@ -142,16 +142,16 @@ export function DocEditor({ docKey, user, onChanged }: { docKey: string; user: U
       <div className="flex gap-6">
       <div ref={editorRef} className="min-w-0 flex-1">
       {elsewhere && (
-        <div className="mb-5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+        <div className="mb-5 rounded-xl border border-neutral-300 bg-neutral-100 p-4 text-sm text-neutral-900">
           <div className="flex items-start justify-between gap-3">
             <p>You clicked <b>“{elsewhere.text.length > 60 ? elsewhere.text.slice(0, 60) + '…' : elsewhere.text}”</b>. This isn’t stored on this page: it comes from <b>{docInfo(elsewhere.docKey).title}</b> in <b>{GROUP_LABEL[docInfo(elsewhere.docKey).group]}</b>, so changing it there changes it everywhere it appears.</p>
-            <button onClick={() => setElsewhere(null)} className="text-amber-700"><X size={16} /></button>
+            <button onClick={() => setElsewhere(null)} className="text-neutral-900"><X size={16} /></button>
           </div>
-          <button onClick={() => openDoc(elsewhere.docKey, elsewhere.text)} className="mt-3 inline-flex items-center gap-1 rounded-md bg-[#153c35] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#153c35]/90">Edit it in {docInfo(elsewhere.docKey).title} <ArrowRight size={15} /></button>
+          <button onClick={() => openDoc(elsewhere.docKey, elsewhere.text)} className="mt-3 inline-flex items-center gap-1 rounded-md bg-[#1a1a1a] px-3 py-1.5 text-sm font-medium text-white hover:bg-[#1a1a1a]/90">Edit it in {docInfo(elsewhere.docKey).title} <ArrowRight size={15} /></button>
         </div>
       )}
-      {info.help && <p className="mb-5 rounded-md bg-sky-50 px-4 py-3 text-sm text-sky-900">{info.help}</p>}
-      {readOnly && <p className="mb-5 rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-900">Only admins can change settings.</p>}
+      {info.help && <p className="mb-5 rounded-md bg-neutral-100 px-4 py-3 text-sm text-neutral-900">{info.help}</p>}
+      {readOnly && <p className="mb-5 rounded-md bg-neutral-100 px-4 py-3 text-sm text-neutral-900">Only admins can change settings.</p>}
 
       {asSections ? (
         <div className="max-w-6xl">
@@ -160,7 +160,7 @@ export function DocEditor({ docKey, user, onChanged }: { docKey: string; user: U
             return (
               <section key={k} className="rounded-xl border bg-white shadow-sm">
                 <header className="border-b px-6 py-4">
-                  <h2 className="text-lg font-semibold text-[#153c35]">{si.title}</h2>
+                  <h2 className="text-lg font-semibold text-[#1a1a1a]">{si.title}</h2>
                   {si.help && <p className="text-sm text-slate-500">{si.help}</p>}
                   <RelatedLinks help={si.help} />
                 </header>
@@ -194,7 +194,7 @@ function RelatedLinks({ help }: { help?: string }) {
   return (
     <div className="mt-2 flex flex-wrap gap-2">
       {targets.map(([k, d]) => (
-        <button key={k} onClick={() => openDoc(k)} className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1 text-xs font-medium text-sky-800 hover:bg-sky-100">
+        <button key={k} onClick={() => openDoc(k)} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-900 hover:bg-neutral-100">
           Edit {d.title.toLowerCase()} <ArrowRight size={13} />
         </button>
       ))}
@@ -238,7 +238,7 @@ function HistoryPanel({ docKey, user, onClose, onRestored }: { docKey: string; u
             {revs.map((r, i) => (
               <li key={r.id} className="flex items-center justify-between rounded-lg border p-3 text-sm">
                 <div>
-                  <div className="font-medium">{new Date(r.createdAt + 'Z').toLocaleString()} {i === 0 && <span className="ml-1 rounded bg-emerald-100 px-1.5 text-xs text-emerald-700">live</span>}</div>
+                  <div className="font-medium">{new Date(r.createdAt + 'Z').toLocaleString()} {i === 0 && <span className="ml-1 rounded bg-neutral-100 px-1.5 text-xs text-neutral-700">live</span>}</div>
                   <div className="text-xs text-slate-500">{r.by || 'setup'}{r.note ? ` · ${r.note}` : ''}</div>
                 </div>
                 {i > 0 && user.role === 'admin' && (

@@ -3,22 +3,22 @@ export interface DocInfo { title: string; group: 'Pages' | 'Lists' | 'Site-wide'
 
 export const DOCS: Record<string, DocInfo> = {
   'page:home': { title: 'Home', group: 'Pages', path: '/' },
-  'page:about': { title: 'About Us', group: 'Pages', path: '/about.html' },
-  'page:services': { title: 'Products & Services', group: 'Pages', path: '/services.html' },
-  'page:technology': { title: 'Technology', group: 'Pages', path: '/technology.html' },
-  'page:education': { title: 'Education', group: 'Pages', path: '/education.html' },
-  'page:cases': { title: 'Gallery', group: 'Pages', path: '/cases.html', help: 'Heading and filter buttons. The cases themselves are under Lists → Case studies.' },
-  'page:case-study': { title: 'Case study page layout', group: 'Pages', path: '/case-study.html?case=anterior-veneers', help: 'Headings shared by every case-study page. Each case’s own text is under Lists → Case studies.' },
-  'page:faq': { title: 'FAQ', group: 'Pages', path: '/faq.html' },
-  'page:contact': { title: 'Contact Us', group: 'Pages', path: '/contact.html' },
+  'page:about': { title: 'About Us', group: 'Pages', path: '/about' },
+  'page:services': { title: 'Products & Services', group: 'Pages', path: '/services' },
+  'page:technology': { title: 'Technology', group: 'Pages', path: '/technology' },
+  'page:education': { title: 'Education', group: 'Pages', path: '/education' },
+  'page:cases': { title: 'Gallery', group: 'Pages', path: '/cases', help: 'Heading and filter buttons. The cases themselves are under Lists → Case studies.' },
+  'page:case-study': { title: 'Case study page layout', group: 'Pages', path: '/case-study?case=anterior-veneers', help: 'Headings shared by every case-study page. Each case’s own text is under Lists → Case studies.' },
+  'page:faq': { title: 'FAQ', group: 'Pages', path: '/faq' },
+  'page:contact': { title: 'Contact Us', group: 'Pages', path: '/contact' },
 
-  'collection:cases': { title: 'Case studies', group: 'Lists', path: '/cases.html', help: 'Add, edit, reorder or hide case studies. Each gets a page at /case-study.html?case=<id> and appears in the Gallery and on the home page.' },
+  'collection:cases': { title: 'Case studies', group: 'Lists', path: '/cases', help: 'Add, edit, reorder or hide case studies. Each gets a page at /case-study?case=<id> and appears in the Gallery and on the home page.' },
 
   'global:header': { title: 'Header & menu', group: 'Site-wide', path: '/' },
   'global:footer': { title: 'Footer', group: 'Site-wide', path: '/' },
-  'global:case-form': { title: '“Start a Case” box & form', group: 'Site-wide', path: '/contact.html', help: 'The box near the bottom of most pages: heading, form labels, case types and messages.' },
+  'global:case-form': { title: '“Start a Case” box & form', group: 'Site-wide', path: '/contact', help: 'The box near the bottom of most pages: heading, form labels, case types and messages.' },
 
-  'settings:site': { title: 'Lab details', group: 'Settings', path: '/contact.html', help: 'Phone, WhatsApp, email, address, opening hours and social links, used across the whole website. Only admins can change these.' },
+  'settings:site': { title: 'Lab details', group: 'Settings', path: '/contact', help: 'Phone, WhatsApp, email, address, opening hours and social links, used across the whole website. Only admins can change these.' },
 }
 
 export function docInfo(key: string): DocInfo {

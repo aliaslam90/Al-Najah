@@ -9,16 +9,18 @@ function uploads_dir(): string {
     return rtrim(cms_config()['PUBLIC_ROOT'], '/') . '/uploads';
 }
 
+/** Uploaded files are images and MP4 videos only: never execute anything in this folder. */
+function uploads_htaccess(): string {
+    return "Options -Indexes -ExecCGI\nRemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pl .py .cgi .sh\n"
+        . "RemoveType .php .phtml .phar\n<FilesMatch \"\\.(?!(webp|jpe?g|png|mp4)$)[^.]+$\">\n  Require all denied\n</FilesMatch>\n"
+        . "<IfModule mod_php.c>\n  php_flag engine off\n</IfModule>\n<IfModule mod_headers.c>\n  Header set X-Content-Type-Options nosniff\n  Header set Content-Security-Policy \"default-src 'none'\"\n</IfModule>\n";
+}
+
 function ensure_uploads_dir(): void {
     $dir = uploads_dir();
     if (!is_dir($dir) && !mkdir($dir, 0755, true)) throw new RuntimeException('Cannot create uploads folder');
     $ht = "$dir/.htaccess";
-    if (!is_file($ht) || !str_contains((string)file_get_contents($ht), 'mp4')) {
-        // Uploaded files are images and MP4 videos only: never execute anything in this folder
-        file_put_contents($ht, "Options -Indexes -ExecCGI\nRemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pl .py .cgi .sh\n"
-            . "RemoveType .php .phtml .phar\n<FilesMatch \"\\.(?!(webp|jpe?g|png|mp4)$)[^.]+$\">\n  Require all denied\n</FilesMatch>\n"
-            . "<IfModule mod_php.c>\n  php_flag engine off\n</IfModule>\n<IfModule mod_headers.c>\n  Header set X-Content-Type-Options nosniff\n  Header set Content-Security-Policy \"default-src 'none'\"\n</IfModule>\n");
-    }
+    if (!is_file($ht) || file_get_contents($ht) !== uploads_htaccess()) file_put_contents($ht, uploads_htaccess());
 }
 
 /**
@@ -56,9 +58,19 @@ function handle_upload(array $file, int $userId): array {
     imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
 
     ensure_uploads_dir();
-    $name = gmdate('Ym') . '-' . random_token(10) . '.webp';
+    // Large images also get an 800px copy for phones; the "r" in the name tells the website it exists
+    $small = $nw > 960;
+    $base = gmdate('Ym') . '-' . random_token(10) . ($small ? 'r' : '');
+    $name = "$base.webp";
     $path = uploads_dir() . '/' . $name;
     if (!imagewebp($dst, $path, 84)) fail(500, 'Could not save image');
+    if ($small) {
+        $sm = imagecreatetruecolor(800, max(1, (int)round($nh * 800 / $nw)));
+        imagealphablending($sm, false);
+        imagesavealpha($sm, true);
+        imagecopyresampled($sm, $dst, 0, 0, 0, 0, 800, imagesy($sm), $nw, $nh);
+        if (!imagewebp($sm, uploads_dir() . "/$base-800.webp", 80)) { @unlink($path); fail(500, 'Could not save image'); }
+    }
 
     $original = mb_substr(preg_replace('/[^\pL\pN ._-]/u', '', basename((string)$file['name'])) ?? '', 0, 200);
     db()->prepare('INSERT INTO media (filename, original_name, width, height, bytes, user_id, created_at) VALUES (?,?,?,?,?,?,?)')
@@ -121,7 +133,10 @@ function delete_media(int $id, int $userId): void {
     $used->execute([$like, $like]);
     $where = $used->fetchAll(PDO::FETCH_COLUMN);
     if ($where) fail(409, 'Image is still used in: ' . implode(', ', $where));
-    if (preg_match('/^[0-9]{6}-[a-f0-9]{20}\.(webp|mp4)$/', $f)) @unlink(uploads_dir() . '/' . $f);
+    if (preg_match('/^[0-9]{6}-[a-f0-9]{20}r?\.(webp|mp4)$/', $f)) {
+        @unlink(uploads_dir() . '/' . $f);
+        @unlink(uploads_dir() . '/' . preg_replace('/\.webp$/', '-800.webp', $f));
+    }
     db()->prepare('DELETE FROM media WHERE id = ?')->execute([$id]);
     audit($userId, 'media_delete', $f);
 }

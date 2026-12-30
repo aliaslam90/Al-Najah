@@ -7,6 +7,7 @@ require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/content.php';
 require __DIR__ . '/lib/media.php';
 require __DIR__ . '/lib/inbox.php';
+require __DIR__ . '/lib/integrity.php';
 
 ini_set('display_errors', '0');
 security_headers();
@@ -35,7 +36,7 @@ function route(string $m, string $p): void {
         json_out(login(str_field($b, 'email', 190), str_field($b, 'password', 200)));
     }
     if ($p === '/api/auth/2fa' && $m === 'POST') {
-        json_out(complete_2fa(str_field(body(), 'code', 10)));
+        json_out(complete_2fa(str_field(body(), 'code', 30)));
     }
     if ($p === '/api/auth/logout' && $m === 'POST') {
         $s = current_session(true);
@@ -68,6 +69,7 @@ function route(string $m, string $p): void {
     }
     if ($p === '/api/auth/2fa/enroll' && $m === 'POST') {
         $s = require_user();
+        if ($s['totp_enabled']) fail(409, 'Two-step login is already on');
         $secret = base32_encode(random_bytes(20));
         db()->prepare('UPDATE users SET totp_secret = ? WHERE id = ? AND totp_enabled = 0')->execute([$secret, $s['user_id']]);
         $label = rawurlencode('Al Najah CMS:' . $s['email']);
@@ -75,13 +77,25 @@ function route(string $m, string $p): void {
     }
     if ($p === '/api/auth/2fa/confirm' && $m === 'POST') {
         $s = require_user();
+        if ($s['totp_enabled']) fail(409, 'Two-step login is already on');
         $st = db()->prepare('SELECT totp_secret FROM users WHERE id = ?');
         $st->execute([$s['user_id']]);
         $secret = (string)$st->fetchColumn();
-        if (!$secret || !totp_verify($secret, str_field(body(), 'code', 10))) fail(422, 'Code did not match. Try again.');
+        if (!$secret || !totp_accept((int)$s['user_id'], $secret, str_field(body(), 'code', 10))) fail(422, 'Code did not match. Try again.');
         db()->prepare('UPDATE users SET totp_enabled = 1 WHERE id = ?')->execute([$s['user_id']]);
+        db()->prepare('DELETE FROM sessions WHERE user_id = ? AND id <> ?')->execute([$s['user_id'], $s['id']]);
         audit((int)$s['user_id'], '2fa_enabled');
-        json_out(['ok' => true]);
+        json_out(['ok' => true, 'recoveryCodes' => new_recovery_codes((int)$s['user_id'])]);
+    }
+    if ($p === '/api/auth/2fa/recovery' && $m === 'POST') {
+        $s = require_user();
+        begin_attempt('2fa:' . $s['email'], MAX_FAILS_PER_ACCOUNT);
+        $st = db()->prepare('SELECT totp_secret FROM users WHERE id = ?');
+        $st->execute([$s['user_id']]);
+        if (!totp_accept((int)$s['user_id'], (string)$st->fetchColumn(), str_field(body(), 'code', 10))) fail(422, 'Code did not match. Wait for a new code and try again.');
+        clear_attempts($s['email']);
+        audit((int)$s['user_id'], 'recovery_codes_new');
+        json_out(['recoveryCodes' => new_recovery_codes((int)$s['user_id'])]);
     }
 
     /* ----- Content ----- */
@@ -98,6 +112,10 @@ function route(string $m, string $p): void {
             if (str_starts_with($key, 'settings:') && $s['role'] !== 'admin') fail(403, 'Admins only');
             $b = body();
             if (!array_key_exists('data', $b)) fail(422, 'data is required');
+            // The editor sends the version it opened: don't silently overwrite someone else's newer changes
+            if (isset($b['rev']) && ($cur = get_doc($key)) && $cur['rev'] !== $b['rev']) {
+                fail(409, 'Someone else changed this page while you were editing. Copy your text, then reload to get the newest version.');
+            }
             save_draft($key, $b['data'], (int)$s['user_id']);
             audit((int)$s['user_id'], 'save_draft', $key);
             json_out(['doc' => get_doc($key)]);
@@ -163,11 +181,12 @@ function route(string $m, string $p): void {
     /* ----- Users (admin) ----- */
     if ($p === '/api/users' && $m === 'GET') {
         require_user('admin');
-        $rows = db()->query('SELECT id, email, name, role, active, totp_enabled, last_login, created_at, password_hash IS NOT NULL AS has_pw, locked_until FROM users ORDER BY id')->fetchAll();
+        $rows = db()->query('SELECT id, email, name, role, active, totp_enabled, last_login, created_at, password_hash IS NOT NULL AS has_pw FROM users ORDER BY id')->fetchAll();
+        $locked = locked_emails();
         json_out(['users' => array_map(fn($u) => [
             'id' => (int)$u['id'], 'email' => $u['email'], 'name' => $u['name'], 'role' => $u['role'], 'active' => (bool)$u['active'],
             'totpEnabled' => (bool)$u['totp_enabled'], 'lastLogin' => $u['last_login'], 'createdAt' => $u['created_at'],
-            'invitePending' => !$u['has_pw'], 'locked' => $u['locked_until'] && strtotime($u['locked_until'] . ' UTC') > time(),
+            'invitePending' => !$u['has_pw'], 'locked' => in_array($u['email'], $locked, true),
         ], $rows)]);
     }
     if ($p === '/api/users' && $m === 'POST') {
@@ -190,7 +209,7 @@ function route(string $m, string $p): void {
         $id = (int)$seg[2];
         if ($m === 'PATCH') {
             $b = body();
-            if ($id === (int)$s['user_id'] && (isset($b['role']) && $b['role'] !== 'admin' || ($b['active'] ?? true) === false)) {
+            if ($id === (int)$s['user_id'] && (isset($b['role']) && $b['role'] !== 'admin' || array_key_exists('active', $b) && !$b['active'])) {
                 fail(422, 'You cannot demote or disable yourself');
             }
             if (isset($b['role']) && in_array($b['role'], ['admin', 'editor'], true)) db()->prepare('UPDATE users SET role = ? WHERE id = ?')->execute([$b['role'], $id]);
@@ -199,8 +218,13 @@ function route(string $m, string $p): void {
                 db()->prepare('UPDATE users SET active = ? WHERE id = ?')->execute([$b['active'] ? 1 : 0, $id]);
                 if (!$b['active']) db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$id]);
             }
-            if (!empty($b['unlock'])) db()->prepare('UPDATE users SET locked_until = NULL, failed_logins = 0 WHERE id = ?')->execute([$id]);
-            if (!empty($b['reset2fa'])) db()->prepare('UPDATE users SET totp_enabled = 0, totp_secret = NULL WHERE id = ?')->execute([$id]);
+            if (!empty($b['unlock'])) {
+                $em = db()->prepare('SELECT email FROM users WHERE id = ?');
+                $em->execute([$id]);
+                clear_attempts((string)$em->fetchColumn());
+            }
+            if (!empty($b['reset2fa'])) db()->prepare('UPDATE users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = 0 WHERE id = ?')->execute([$id]);
+            if (!empty($b['reset2fa'])) foreach (['recovery_codes', 'sessions'] as $t) db()->prepare("DELETE FROM $t WHERE user_id = ?")->execute([$id]);
             audit((int)$s['user_id'], 'user_update', (string)$id, array_intersect_key($b, array_flip(['role', 'active', 'unlock', 'reset2fa'])));
             $out = ['ok' => true];
             if (!empty($b['resetPassword'])) {
@@ -212,6 +236,7 @@ function route(string $m, string $p): void {
         if ($m === 'DELETE') {
             if ($id === (int)$s['user_id']) fail(422, 'You cannot delete yourself');
             db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$id]);
+            db()->prepare('DELETE FROM recovery_codes WHERE user_id = ?')->execute([$id]);
             db()->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
             audit((int)$s['user_id'], 'user_delete', (string)$id);
             json_out(['ok' => true]);
@@ -241,6 +266,11 @@ function route(string $m, string $p): void {
         }
         if ($m === 'DELETE') { inbox_delete($id); audit((int)$s['user_id'], 'inbox_delete', (string)$id); json_out(['ok' => true]); }
     }
+
+    /* ----- File change monitoring (admin) ----- */
+    if ($p === '/api/integrity' && $m === 'GET') { $s = require_user('admin'); json_out(integrity_status((int)$s['user_id'])); }
+    if ($p === '/api/integrity/scan' && $m === 'POST') { $s = require_user('admin'); json_out(integrity_scan((int)$s['user_id'])); }
+    if ($p === '/api/integrity/approve' && $m === 'POST') { $s = require_user('admin'); json_out(integrity_approve((int)$s['user_id'])); }
 
     /* ----- Audit log (admin) ----- */
     if ($p === '/api/audit' && $m === 'GET') {

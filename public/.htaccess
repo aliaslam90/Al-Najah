@@ -5,8 +5,26 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Always use HTTPS (except certificate renewal checks)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # Only these PHP files may ever run; a script planted anywhere else is refused
+  RewriteCond %{REQUEST_URI} !^/(api/send-email\.php|cms/index\.php|cms-setup\.php)$
+  RewriteRule \.(php[0-9]?|phtml|phar|phps|inc|cgi|pl|py|sh|rb|asp|aspx|jsp)(/|$|\.) - [F,NC]
+  # Never serve archives, backups, database dumps or logs left in the website folder
+  RewriteRule \.(zip|tar|gz|tgz|rar|7z|sql|sqlite|bak|old|orig|save|log)$ - [F,NC]
+  RewriteRule (^|/)error_log$ - [F]
   RewriteRule (^|/)\.(?!well-known/) - [F]
   RewriteRule (^|/)(package(-lock)?\.json|vite\.config\.js|pnpm-lock\.yaml)$ - [F,NC]
+  # Page addresses without .html: old links move permanently to the clean address (?case=... is kept)
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+[a-z-]+\.html[\s?] [NC]
+  RewriteRule ^(about|services|technology|education|cases|case-study|faq|contact)\.html$ /$1 [R=301,L]
+  RewriteRule ^(about|services|technology|education|cases|case-study|faq|contact)/$ /$1 [R=301,L]
+  RewriteRule ^(about|services|technology|education|cases|case-study|faq|contact)$ /$1.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -14,6 +32,8 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -32,7 +52,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(css|js|jpg|jpeg|png|svg|webp|mp4)$">
+  <FilesMatch "\.(css|js|jpg|jpeg|png|svg|webp|mp4|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.html$">

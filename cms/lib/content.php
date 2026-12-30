@@ -85,16 +85,22 @@ function sanitize_content($v, string $key = '', int $depth = 0) {
     fail(422, 'Unsupported value');
 }
 
+/** Page addresses have no .html (/about). Content saved with the old addresses is cleaned when it is read. */
+function clean_page_links($v) {
+    if (is_array($v)) return array_map('clean_page_links', $v);
+    return is_string($v) ? (preg_replace('~(?<![\w.])/(about|services|technology|education|cases|case-study|faq|contact)\.html(?![\w.-])~', '/$1', $v) ?? $v) : $v;
+}
+
 function get_doc(string $key): ?array {
     $st = db()->prepare('SELECT * FROM content_docs WHERE doc_key = ?');
     $st->execute([$key]);
     $r = $st->fetch();
     if (!$r) return null;
     return [
-        'key' => $r['doc_key'], 'draft' => json_decode($r['draft'], true),
-        'published' => $r['published'] === null ? null : json_decode($r['published'], true),
+        'key' => $r['doc_key'], 'draft' => clean_page_links(json_decode($r['draft'], true)),
+        'published' => $r['published'] === null ? null : clean_page_links(json_decode($r['published'], true)),
         'updatedAt' => $r['updated_at'], 'publishedAt' => $r['published_at'],
-        'hasUnpublished' => $r['published'] !== $r['draft'],
+        'hasUnpublished' => $r['published'] !== $r['draft'], 'rev' => sha1($r['draft']),
     ];
 }
 
@@ -147,7 +153,7 @@ function build_site_json(): array {
     $map = ['page' => 'pages', 'collection' => 'collections', 'settings' => 'settings', 'global' => 'global'];
     foreach ($rows as $r) {
         [$type, $name] = explode(':', $r['doc_key'], 2);
-        $site[$map[$type]][$name] = json_decode($r['published'], true);
+        $site[$map[$type]][$name] = clean_page_links(json_decode($r['published'], true));
     }
     foreach ($map as $group) if (!$site[$group]) $site[$group] = new stdClass(); // {} not [] in JSON
     return $site;
@@ -173,7 +179,7 @@ function write_public_files(): void {
 function content_htaccess(): string {
     $origins = array_values(array_filter(cms_config()['PUBLIC_READ_ORIGINS'] ?? [], fn($o) => preg_match('#^https://[a-z0-9.-]+$#i', $o)));
     $ht = "Options -Indexes\n<FilesMatch \"\\.(?!json$)[^.]+$\">\n  Require all denied\n</FilesMatch>\n<IfModule mod_headers.c>\n"
-        . "  Header set Cache-Control \"public, max-age=60, must-revalidate\"\n  Header set X-Content-Type-Options nosniff\n";
+        . "  Header set Cache-Control \"no-cache\"\n  Header set X-Content-Type-Options nosniff\n";
     if ($origins) {
         $re = implode('|', array_map(fn($o) => preg_quote($o, '#'), $origins));
         $ht .= "  SetEnvIf Origin \"^($re)$\" CORS_ORIGIN=\$0\n  Header set Access-Control-Allow-Origin \"%{CORS_ORIGIN}e\" env=CORS_ORIGIN\n  Header merge Vary Origin\n";
@@ -183,11 +189,11 @@ function content_htaccess(): string {
 
 function build_sitemap(array $site): string {
     $base = rtrim(cms_config()['SITE_URL'], '/');
-    $paths = ['/' => '1.0', '/about.html' => '0.8', '/services.html' => '0.9', '/technology.html' => '0.8',
-        '/education.html' => '0.7', '/cases.html' => '0.8', '/faq.html' => '0.7', '/contact.html' => '0.8'];
+    $paths = ['/' => '1.0', '/about' => '0.8', '/services' => '0.9', '/technology' => '0.8',
+        '/education' => '0.7', '/cases' => '0.8', '/faq' => '0.7', '/contact' => '0.8'];
     foreach (($site['collections']['cases']['items'] ?? []) as $c) {
         $id = is_string($c['id'] ?? null) ? $c['id'] : '';
-        if ($id !== '' && preg_match('/^[a-z0-9-]+$/', $id) && empty($c['hidden'])) $paths['/case-study.html?case=' . $id] = '0.6';
+        if ($id !== '' && preg_match('/^[a-z0-9-]+$/', $id) && empty($c['hidden'])) $paths['/case-study?case=' . $id] = '0.6';
     }
     $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
     foreach ($paths as $p => $prio) {

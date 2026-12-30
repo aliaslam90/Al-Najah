@@ -1,23 +1,35 @@
 // Builds every page of the website from CMS content (see src/content/defaults.js for the fields).
 // Plain text is escaped; …Html fields are cleaned by the CMS server and inserted as HTML.
 
+import RESPONSIVE from './responsive.json'
+
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]))
 
 /** Rich text used inside a heading or paragraph: paragraphs become line breaks. */
 const rich = (html) => String(html ?? '').trim().replace(/^<p>/i, '').replace(/<\/p>$/i, '').replace(/<\/p>\s*<p>/gi, '<br>').replace(/<\/?p>/gi, '')
 
+/** Page addresses have no .html (/about). Links saved before that change are cleaned here. */
+const cleanPath = (u) => u.replace(/^\/?index\.html(?=[?#]|$)/, '/').replace(/^\/?(about|services|technology|education|cases|case-study|faq|contact)\.html(?=[?#]|$)/, '/$1')
+
 /** Only safe link targets (site paths, anchors, http(s), mailto, tel). */
 const url = (u) => {
-  const s = String(u ?? '').trim()
-  return /^(\/|#|\?|https?:|mailto:|tel:)/i.test(s) || /^[\w-]+\.html([#?].*)?$/.test(s) ? esc(s) : '#'
+  const s = cleanPath(String(u ?? '').trim())
+  return /^(\/|#|\?|https?:|mailto:|tel:)/i.test(s) ? esc(s) : '#'
 }
 const ext = (u) => (/^https?:/i.test(String(u)) ? ' target="_blank" rel="noopener noreferrer"' : '')
 const each = (list, fn) => (Array.isArray(list) ? list : []).map(fn).join('')
 
 const ARROW = '<svg class="hp-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19L19 5M5 5H19V19" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>'
 const icon = (name, cls = '') => `<img class="icon ${cls}" src="/assets/icons/${name}.svg" alt="" aria-hidden="true" width="20" height="20">`
-const img = (src, alt = '', extra = '') => `<img src="${esc(src)}" alt="${esc(alt)}"${extra}>`
-const caseLink = (id) => `/case-study.html?case=${encodeURIComponent(id || '')}`
+/** Smaller copy of an image for phones, when there is one: [url, its width, full width]. */
+export const smaller = (src) => RESPONSIVE[src] || (/^\/uploads\/\d{6}-[a-f0-9]{20}r\.webp$/.test(src || '') ? [src.replace(/\.webp$/, '-800.webp'), 800, 1600] : null)
+/** src, plus srcset so phones download the smaller copy. */
+export const srcAttrs = (src, sizes = '(max-width: 760px) 100vw, 50vw') => {
+  const s = smaller(src)
+  return `src="${esc(src)}"${s ? ` srcset="${esc(s[0])} ${s[1]}w, ${esc(src)} ${s[2]}w" sizes="${sizes}"` : ''}`
+}
+const img = (src, alt = '', extra = '', sizes) => `<img ${srcAttrs(src, sizes)} alt="${esc(alt)}"${extra}>`
+const caseLink = (id) => `/case-study?case=${encodeURIComponent(id || '')}`
 const digits = (s) => String(s || '').replace(/[^\d+]/g, '')
 const waLink = (s) => `https://wa.me/${String(s || '').replace(/\D/g, '')}`
 
@@ -31,7 +43,7 @@ const pageOfHref = (href) => {
 // ─── Shared parts ─────────────────────────────────────────────────────────
 
 function logo(src, siteName) {
-  return `<img class="brand-logo" src="${esc(src)}" alt="${esc(siteName)}" width="1459" height="1078">`
+  return `<img class="brand-logo" ${srcAttrs(src, '200px')} alt="${esc(siteName)}" width="1459" height="1078">`
 }
 
 function header(c, hasCaseForm) {
@@ -40,16 +52,16 @@ function header(c, hasCaseForm) {
     const active = pageOfHref(l.href) === PAGE
     return `<a class="${active ? 'active' : ''}" ${active ? 'aria-current="page"' : ''} href="${url(l.href)}">${esc(l.label)}</a>`
   })
-  return `<a class="skip-link" href="#main">Skip to content</a><div class="nav-wrap"><nav class="nav" aria-label="Main navigation"><a class="logo" href="/" aria-label="${esc(s.siteName)} home">${logo(h.logo, s.siteName)}</a><div class="nav-bar"><div class="links" id="site-links">${links}</div><a class="order" href="${hasCaseForm ? '#start' : '/contact.html#start'}">${esc(h.orderButton)} ${icon('arrow')}</a></div><button class="menu" type="button" aria-label="Open navigation" aria-controls="site-links" aria-expanded="false" data-open-label="${esc(h.menuButton)}" data-close-label="${esc(h.closeButton)}">${esc(h.menuButton)}</button></nav></div>`
+  return `<a class="skip-link" href="#main">Skip to content</a><div class="nav-wrap"><nav class="nav" aria-label="Main navigation"><a class="logo" href="/" aria-label="${esc(s.siteName)} home">${logo(h.logo, s.siteName)}</a><div class="nav-bar"><div class="links" id="site-links">${links}</div><a class="order" href="${hasCaseForm ? '#start' : '/contact#start'}">${esc(h.orderButton)} ${icon('arrow')}</a></div><button class="menu" type="button" aria-controls="site-links" aria-expanded="false" data-open-label="${esc(h.menuButton)}" data-close-label="${esc(h.closeButton)}">${esc(h.menuButton)}</button></nav></div>`
 }
 
 function whatsappFloat(c) {
-  return `<a class="whatsapp-float" href="${waLink(c.settings.site.whatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.global.header.whatsappButtonLabel)}"><img src="/assets/icons/whatsapp.png" alt="" aria-hidden="true" width="48" height="48"></a>`
+  return `<aside aria-label="WhatsApp"><a class="whatsapp-float" href="${waLink(c.settings.site.whatsapp)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.global.header.whatsappButtonLabel)}"><img src="/assets/icons/whatsapp-144.webp" alt="" aria-hidden="true" width="48" height="48"></a></aside>`
 }
 
 function caseForm(c) {
   const f = c.global['case-form'], s = c.settings.site
-  const wa = '<img class="icon" src="/assets/icons/whatsapp.png" alt="" aria-hidden="true" width="20" height="20">'
+  const wa = '<img class="icon" src="/assets/icons/whatsapp-144.webp" alt="" aria-hidden="true" width="20" height="20">'
   return `<section class="case-panel" id="start"><div><div class="eyebrow">${esc(f.eyebrow)}</div><h2>${rich(f.titleHtml)}</h2><p>${esc(f.text)}</p><a class="btn" style="background:#fff" href="${url(f.buttonLink)}">${esc(f.button)}</a><div class="contact-actions"><a href="tel:${digits(s.phone)}"><span class="icon-disc">${icon('phone')}</span><span><small>${esc(s.phoneLabel)}</small>${esc(s.phone)}</span></a><a href="${waLink(s.whatsapp)}" target="_blank" rel="noopener noreferrer"><span class="icon-disc">${wa}</span><span><small>${esc(s.whatsappLabel)}</small>${esc(s.whatsapp)}</span></a><a class="contact-email-action" href="mailto:${esc(s.email)}"><span class="icon-disc">${icon('email')}</span><span><small>${esc(s.emailLabel)}</small>${esc(s.email)}</span></a></div></div><form class="form" data-case-form><div class="eyebrow">${esc(f.formEyebrow)}</div><div class="form-grid"><label class="wide">${esc(f.nameLabel)}<input name="name" autocomplete="name" placeholder="${esc(f.namePlaceholder)}" required></label><label>${esc(f.emailLabel)}<input name="email" type="email" autocomplete="email" placeholder="${esc(f.emailPlaceholder)}" required></label><label>${esc(f.clinicLabel)}<input name="clinic" autocomplete="organization" placeholder="${esc(f.clinicPlaceholder)}"></label><label>${esc(f.phoneLabel)}<input name="phone" type="tel" autocomplete="tel" placeholder="${esc(f.phonePlaceholder)}" required></label><label>${esc(f.serviceLabel)}<select name="service"><option>${esc(f.servicePlaceholder)}</option>${each(f.serviceOptions, (o) => `<option>${esc(o)}</option>`)}</select></label></div><button class="btn" type="submit">${esc(f.submitButton)} ${icon('arrow')}</button><p style="font-size:11px">${esc(f.note)}</p><p class="form-status" role="status"></p></form></section>`
 }
 
@@ -58,9 +70,9 @@ function footer(c) {
   const socials = each(s.socials, (x) => x.url
     ? `<a class="social-icon" href="${url(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.name)}">${icon(esc(x.name))}</a>`
     : `<span class="social-icon" role="img" aria-label="${esc(x.name)}">${icon(esc(x.name))}</span>`)
-  const cols = each(f.columns, (col) => `<div><h4>${esc(col.title)}</h4>${each(col.links, (l) => `<a href="${url(l.href)}">${esc(l.label)}</a>`)}</div>`)
+  const cols = each(f.columns, (col) => `<div><h2>${esc(col.title)}</h2>${each(col.links, (l) => `<a href="${url(l.href)}">${esc(l.label)}</a>`)}</div>`)
   const bottom = each(f.bottomLinks, (l) => (l.href ? `<a href="${url(l.href)}">${esc(l.label)}</a>` : esc(l.label)) + '　 ')
-  return `<footer class="footer"><div class="footer-box"><div class="footer-grid"><div><a class="logo" href="/" aria-label="${esc(s.siteName)} home">${logo(f.logo, s.siteName)}</a><p>${esc(f.tagline)}</p><div class="socials">${socials}</div></div>${cols}<div><h4>${esc(f.newsletterTitle)}</h4><p>${esc(f.newsletterText)}</p><form class="newsletter" data-newsletter><label class="sr-only" for="newsletter-email">${esc(f.newsletterPlaceholder)}</label><input id="newsletter-email" name="email" type="email" required placeholder="${esc(f.newsletterPlaceholder)}" autocomplete="email"><button type="submit">${esc(f.newsletterButton)}</button><p class="form-status" role="status"></p></form></div></div><div class="copyright"><span>${esc(f.copyright)}</span><span>${bottom}<a href="#top" class="back-top">${esc(f.backToTop)} ${icon('up')}</a></span></div></div></footer>`
+  return `<footer class="footer"><div class="footer-box"><div class="footer-grid"><div><a class="logo" href="/" aria-label="${esc(s.siteName)} home">${logo(f.logo, s.siteName)}</a><p>${esc(f.tagline)}</p><div class="socials">${socials}</div></div>${cols}<div><h2>${esc(f.newsletterTitle)}</h2><p>${esc(f.newsletterText)}</p><form class="newsletter" data-newsletter><label class="sr-only" for="newsletter-email">${esc(f.newsletterPlaceholder)}</label><input id="newsletter-email" name="email" type="email" required placeholder="${esc(f.newsletterPlaceholder)}" autocomplete="email"><button type="submit">${esc(f.newsletterButton)}</button><p class="form-status" role="status"></p></form></div></div><div class="copyright"><span>${esc(f.copyright)}</span><span>${bottom}<a href="#top" class="back-top">${esc(f.backToTop)} ${icon('up')}</a></span></div></div></footer>`
 }
 
 // ─── Pages ────────────────────────────────────────────────────────────────
@@ -73,7 +85,7 @@ function home(c) {
   return `
   <div class="home-page">
     <section class="hp-hero" aria-label="${esc(rich(p.hero.titleHtml).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}">
-      <video class="hp-hero-media" autoplay muted loop playsinline preload="metadata" poster="${esc(p.hero.posterImage)}" aria-label="Precision dental laboratory manufacturing in progress"><source src="${esc(p.hero.video)}" type="video/mp4"></video>
+      <video class="hp-hero-media" autoplay muted loop playsinline preload="metadata" poster="${esc(innerWidth <= 800 ? smaller(p.hero.posterImage)?.[0] || p.hero.posterImage : p.hero.posterImage)}" aria-label="Precision dental laboratory manufacturing in progress"><source src="${esc(p.hero.video)}" type="video/mp4"></video>
       <div class="hp-hero-shade"></div><div class="hp-hero-copy"><p class="hp-hero-intro">${esc(p.hero.intro)}</p><h1>${rich(p.hero.titleHtml)}</h1><a class="hp-pill dark" href="${url(p.hero.buttonLink)}">${esc(p.hero.button)} <span>${ARROW}</span></a></div>
       <a class="hp-scroll" href="#foundation">${esc(p.hero.scrollLabel)} <span>⌄</span></a>
     </section>
@@ -83,7 +95,7 @@ function home(c) {
 
     <section class="hp-technology hp-band"><div class="hp-two-head"><div><p class="hp-kicker">${esc(p.technology.kicker)}</p><h2>${rich(p.technology.titleHtml)}</h2></div><div><p>${esc(p.technology.text)}</p><a href="${url(p.technology.linkHref)}">${esc(p.technology.linkText)} <span>${ARROW}</span></a></div></div><div class="hp-tech-grid">${each(p.technology.items, (x) => `<article><span class="hp-icon">${img(x.iconImage)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`)}</div></section>
 
-    <section class="hp-cases hp-band"><div class="hp-section-head"><div><p class="hp-kicker">${esc(p.featuredCases.kicker)}</p><h2>${rich(p.featuredCases.titleHtml)}</h2></div><a href="${url(p.featuredCases.linkHref)}">${esc(p.featuredCases.linkText)} <span>${ARROW}</span></a></div><div class="hp-case-grid">${each(p.featuredCases.items, (x, i) => `<a class="hp-case hp-case-${i + 1}" href="${caseLink(x.caseId)}">${img(x.image, x.title)}<span class="hp-photo-shade"></span><span class="hp-case-copy"><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong></span></a>`)}</div></section>
+    <section class="hp-cases hp-band"><div class="hp-section-head"><div><p class="hp-kicker">${esc(p.featuredCases.kicker)}</p><h2>${rich(p.featuredCases.titleHtml)}</h2></div><a href="${url(p.featuredCases.linkHref)}">${esc(p.featuredCases.linkText)} <span>${ARROW}</span></a></div><div class="hp-case-grid">${each(p.featuredCases.items, (x, i) => `<a class="hp-case hp-case-${i + 1}" href="${caseLink(x.caseId)}">${img(x.image, '', ' loading="lazy"')}<span class="hp-photo-shade"></span><span class="hp-case-copy"><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong></span></a>`)}</div></section>
 
     <section class="hp-services"><div class="hp-two-head"><div><p class="hp-kicker">${esc(p.services.kicker)}</p><h2>${rich(p.services.titleHtml)}</h2></div><p>${esc(p.services.text)}</p></div><div class="hp-service-grid">${each(p.services.items, (x, i) => `<a class="hp-service-card hp-service-${i + 1}" href="${url(x.link)}"><span class="hp-card-top">[ ${i + 1} ] <b>${ARROW}</b></span><span class="hp-service-copy"><strong>${esc(x.title)}${x.titleItalic ? ` <i>${esc(x.titleItalic)}</i>` : ''}</strong><small>${esc(x.text)}</small>${x.badge ? `<em>${esc(x.badge)}</em>` : ''}</span></a>`)}</div></section>
 
@@ -93,9 +105,9 @@ function home(c) {
 
     <section class="hp-benefits"><p class="hp-kicker">${esc(p.benefits.kicker)}</p><h2>${rich(p.benefits.titleHtml)}</h2><div class="hp-benefit-grid">${each(p.benefits.items, (x) => `<article><span class="hp-icon white">${img(x.iconImage)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`)}</div></section>
 
-    <section class="hp-partners hp-band" aria-label="Technology partners"><p class="hp-kicker">${esc(p.partners.kicker)}</p><h2>${esc(p.partners.title)}</h2><p class="hp-partners-copy">${esc(p.partners.text)}</p><div class="hp-logo-viewport"><div class="hp-logo-grid" data-partner-track>${each([...logos, ...logos], (x, i) => `<div class="hp-logo-slide" ${i >= logos.length ? 'aria-hidden="true"' : ''}>${img(x.logo, x.name)}</div>`)}</div></div></section>
+    <section class="hp-partners hp-band" aria-label="Technology partners"><p class="hp-kicker">${esc(p.partners.kicker)}</p><h2>${esc(p.partners.title)}</h2><p class="hp-partners-copy">${esc(p.partners.text)}</p><div class="hp-logo-viewport"><div class="hp-logo-grid" data-partner-track>${each([...logos, ...logos], (x, i) => `<div class="hp-logo-slide" ${i >= logos.length ? 'aria-hidden="true"' : ''}>${img(x.logo, x.name, ' loading="lazy"', '200px')}</div>`)}</div></div></section>
 
-    <section class="hp-gallery"><div class="hp-section-head"><div><p class="hp-kicker">${esc(p.gallery.kicker)}</p><h2>${rich(p.gallery.titleHtml)}</h2></div><a class="hp-outline" href="${url(p.gallery.buttonLink)}">${esc(p.gallery.button)} <span>${ARROW}</span></a></div><div class="hp-gallery-grid">${each(cases.slice(0, 4), (x) => `<a href="${caseLink(x.id)}">${img(x.image, x.title)}<span class="hp-photo-shade"></span><span class="hp-gallery-top"><b>${ARROW}</b></span><span class="hp-gallery-copy"><strong>${esc(x.title)}</strong></span></a>`)}</div></section>
+    <section class="hp-gallery"><div class="hp-section-head"><div><p class="hp-kicker">${esc(p.gallery.kicker)}</p><h2>${rich(p.gallery.titleHtml)}</h2></div><a class="hp-outline" href="${url(p.gallery.buttonLink)}">${esc(p.gallery.button)} <span>${ARROW}</span></a></div><div class="hp-gallery-grid">${each(cases.slice(0, 4), (x) => `<a href="${caseLink(x.id)}">${img(x.image, '', ' loading="lazy"')}<span class="hp-photo-shade"></span><span class="hp-gallery-top"><b>${ARROW}</b></span><span class="hp-gallery-copy"><strong>${esc(x.title)}</strong></span></a>`)}</div></section>
 
     <section class="hp-testimonials"><div class="hp-test-copy"><p class="hp-kicker">${esc(p.testimonials.kicker)}</p><h2>${rich(p.testimonials.titleHtml)}</h2><p>${esc(p.testimonials.text)}</p><div class="hp-test-controls"><button type="button" data-test-prev aria-label="Previous testimonial">←</button><button type="button" data-test-next aria-label="Next testimonial">→</button><span data-test-count>1 / ${t.length}</span><div class="hp-test-dots" data-test-dots>${each(t, (x, i) => `<button type="button" class="hp-test-dot ${i === 0 ? 'active' : ''}" data-test-dot="${i}" aria-label="Go to testimonial ${i + 1}"></button>`)}</div></div></div><div class="hp-test-card" data-test-card data-testimonials="${esc(JSON.stringify(t))}"><div class="hp-stars">★★★★★</div><blockquote data-test-quote>“${esc(first[0])}”</blockquote><div class="hp-person"><span data-test-initial>${esc(first[3])}</span><p><b data-test-name>${esc(first[1])}</b><small data-test-place>${esc(first[2])}</small></p></div></div></section>
   </div>`
@@ -152,7 +164,7 @@ function technology(c) {
   <section class="tech-showcase" aria-label="Technology workflow">
     ${each(p.showcase, (x, i) => `
       <article class="tech-showcase-row ${i % 2 ? 'reverse' : ''}">
-        <div class="tech-showcase-image"><img src="${esc(x.image)}" alt="" loading="lazy"></div>
+        <div class="tech-showcase-image"><img ${srcAttrs(x.image)} alt="" loading="lazy"></div>
         <div class="tech-showcase-copy">
           <span class="tech-icon">${ti(x.iconImage)}</span>
           <div class="eyebrow">${esc(x.eyebrow)}</div>
@@ -192,10 +204,10 @@ function cases(c) {
   </header>
   <section class="cases-archive">
     <div class="filters" aria-label="Filter case studies">${each(filters, (f, i) => `<button class="${i === 0 ? 'selected' : ''}" type="button" data-filter="${esc(f.category)}">${esc(f.label)}</button>`)}</div>
-    <div class="gallery">${each(list, (x) => `<a class="case-card" data-category="${esc(x.category)}" href="${caseLink(x.id)}" aria-label="Read case study: ${esc(x.title)}">
-        <img src="${esc(x.image)}" alt="${esc(x.title)}" loading="lazy">
+    <div class="gallery">${each(list, (x, i) => `<a class="case-card" data-category="${esc(x.category)}" href="${caseLink(x.id)}">
+        <img ${srcAttrs(x.image)} alt="" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}>
         <div class="case-category">${esc(x.categoryLabel)}</div>
-        <div class="case-copy"><h3>${esc(x.title)}</h3></div>
+        <div class="case-copy"><h2>${esc(x.title)}</h2></div>
         <span class="case-open" aria-hidden="true"><img class="icon" src="/assets/icons/arrow.svg" alt="" width="16" height="16"></span>
       </a>`)}</div>
   </section>`
@@ -215,7 +227,7 @@ function caseStudy(c) {
     <header class="cd-hero">
       <div class="cd-hero-media">${img(e.image, e.title)}</div>
       <div class="cd-hero-shade"></div>
-      <div class="cd-hero-copy"><a href="/cases.html">${esc(p.backText)}</a><p>${esc(e.categoryLabel)} · ${esc(e.restoration)}</p><h1>${esc(e.title)}</h1></div>
+      <div class="cd-hero-copy"><a href="/cases">${esc(p.backText)}</a><p>${esc(e.categoryLabel)} · ${esc(e.restoration)}</p><h1>${esc(e.title)}</h1></div>
     </header>
     <section class="cd-intro">
       <div><p class="eyebrow">${esc(p.overviewEyebrow)}</p><h2>${esc(p.overviewTitle)}</h2></div>
@@ -223,7 +235,7 @@ function caseStudy(c) {
     </section>
     <section class="cd-facts" aria-label="Case facts">${each(facts, ([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`)}</section>
     <section class="cd-story">
-      <div class="cd-story-image"><img src="${esc(e.image)}" alt="Close view of ${esc(e.title)}" loading="lazy"></div>
+      <div class="cd-story-image"><img ${srcAttrs(e.image)} alt="Close view of ${esc(e.title)}" loading="lazy"></div>
       <div class="cd-story-copy"><article><span>01</span><div><p class="eyebrow">${esc(p.challengeEyebrow)}</p><h2>${esc(p.challengeTitle)}</h2><p>${esc(e.challenge)}</p></div></article><article><span>02</span><div><p class="eyebrow">${esc(p.solutionEyebrow)}</p><h2>${esc(p.solutionTitle)}</h2><p>${esc(e.solution)}</p></div></article></div>
     </section>
     <section class="cd-process"><div><p class="eyebrow">${esc(p.processEyebrow)}</p><h2>${rich(p.processTitleHtml)}</h2></div><ol>${each(p.processSteps, (d, o) => `<li><span>${String(o + 1).padStart(2, '0')}</span><strong>${esc(d)}</strong></li>`)}</ol></section>
@@ -257,7 +269,7 @@ function faq(c) {
 
 function contact(c) {
   const p = c.pages.contact, s = c.settings.site
-  const ic = (e) => `<img src="${e === 'whatsapp' ? '/assets/icons/whatsapp.png' : `/assets/contact-page/${e}.svg`}" alt="" aria-hidden="true" width="16" height="16">`
+  const ic = (e) => `<img src="${e === 'whatsapp' ? '/assets/icons/whatsapp-144.webp' : `/assets/contact-page/${e}.svg`}" alt="" aria-hidden="true" width="16" height="16">`
   const rows = [
     ['pin', s.address, '', s.addressLabel],
     ['phone', s.phone, `tel:${digits(s.phone)}`, s.phoneLabel],

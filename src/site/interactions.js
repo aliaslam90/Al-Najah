@@ -9,10 +9,6 @@ export function initInteractions() {
     o = (a) => {
       (r.classList.toggle("mobile-open", a),
         s.setAttribute("aria-expanded", String(a)),
-        s.setAttribute(
-          "aria-label",
-          a ? "Close navigation" : "Open navigation",
-        ),
         (s.textContent = a ? s.dataset.closeLabel || "Close" : s.dataset.openLabel || "Menu"));
     };
   (s.addEventListener("click", () =>
@@ -265,7 +261,7 @@ export function initInteractions() {
         (t.type = "button"),
         t.setAttribute(
           "aria-label",
-          "View " + a.querySelector("h3").textContent,
+          "View " + a.querySelector("h2,h3").textContent,
         ),
         (t.innerHTML =
           '<img class="icon" src="/assets/icons/arrow.svg" alt="" width="16" height="16">'),
@@ -275,7 +271,7 @@ export function initInteractions() {
           i.className = "case-dialog";
           const n = a.querySelector("img").cloneNode(!0),
             h = document.createElement("h2");
-          h.textContent = a.querySelector("h3").textContent;
+          h.textContent = a.querySelector("h2,h3").textContent;
           const l = document.createElement("button");
           ((l.className = "btn dialog-close"),
             (l.textContent = "Close"),
@@ -555,7 +551,7 @@ const V = "/assets/hero-web-CRLsv-6o.mp4",
   $ = (e, s = "") => `<img src="${N}${e}" alt="${s}">`,
   b =
     '<svg class="hp-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19L19 5M5 5H19V19" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>',
-  O = (e) => `case-study.html?case=${e}`,
+  O = (e) => `/case-study?case=${e}`,
   H = [
     [
       "424-2494-img-svg1.svg",

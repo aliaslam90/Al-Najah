@@ -2,9 +2,12 @@
 declare(strict_types=1);
 
 const SESSION_COOKIE = 'ancms_sid';
-const MAX_FAILS_PER_ACCOUNT = 5;      // then lock the account
+const MAX_FAILS_PER_ACCOUNT = 5;      // per email from one address, then wait
+const MAX_FAILS_ALL_ADDRESSES = 20;   // per email from all addresses together
 const LOCK_MINUTES = 15;
 const MAX_ATTEMPTS_PER_IP = 20;        // per 15 minutes
+// Hash of a random, unknown password: gives unknown emails the same checking time as real ones
+const DUMMY_HASH = '$argon2id$v=19$m=65536,t=4,p=1$b05hUVp2UEIvV3RDZXZLeQ$/pidYNyUbGqkscGFDMwVccWj/zV87YJ+z+FmVKVFQWE';
 const MIN_PASSWORD_LEN = 12;          // default; config.php 'MIN_PASSWORD_LEN' can lower it (beta only)
 
 function hash_password(string $pw): string {
@@ -54,12 +57,45 @@ function totp_code(string $secret, int $step): string {
     return str_pad((string)($n % 1000000), 6, '0', STR_PAD_LEFT);
 }
 
-function totp_verify(string $secret, string $code): bool {
+/** The 30-second step a code belongs to, or null if it is wrong. */
+function totp_match(string $secret, string $code): ?int {
     $code = preg_replace('/\s+/', '', $code);
-    if (!preg_match('/^\d{6}$/', $code)) return false;
+    if (!preg_match('/^\d{6}$/', $code)) return null;
     $step = intdiv(time(), 30);
-    foreach ([-1, 0, 1] as $d) if (hash_equals(totp_code($secret, $step + $d), $code)) return true;
-    return false;
+    foreach ([-1, 0, 1] as $d) if (hash_equals(totp_code($secret, $step + $d), $code)) return $step + $d;
+    return null;
+}
+
+/** Accept a correct code once: the same or an older code is refused afterwards. */
+function totp_accept(int $userId, string $secret, string $code): bool {
+    $step = totp_match($secret, $code);
+    if ($step === null) return false;
+    $st = db()->prepare('UPDATE users SET totp_last_step = ? WHERE id = ? AND totp_last_step < ?');
+    $st->execute([$step, $userId, $step]);
+    return $st->rowCount() === 1;
+}
+
+/** Ten new recovery codes; earlier ones stop working. Shown once, stored only as hashes. */
+function new_recovery_codes(int $userId): array {
+    db()->prepare('DELETE FROM recovery_codes WHERE user_id = ?')->execute([$userId]);
+    $st = db()->prepare('INSERT INTO recovery_codes (user_id, code_hash) VALUES (?,?)');
+    $codes = [];
+    for ($i = 0; $i < 10; $i++) {
+        $c = bin2hex(random_bytes(8));
+        $st->execute([$userId, hash('sha256', $c)]);
+        $codes[] = implode('-', str_split($c, 4));
+    }
+    return $codes;
+}
+
+function use_recovery_code(int $userId, string $code): bool {
+    $c = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $code));
+    if (!preg_match('/^[a-f0-9]{16}$/', $c)) return false;
+    $st = db()->prepare('UPDATE recovery_codes SET used_at = ? WHERE user_id = ? AND code_hash = ? AND used_at IS NULL');
+    $st->execute([now(), $userId, hash('sha256', $c)]);
+    if ($st->rowCount() !== 1) return false;
+    audit($userId, 'recovery_code_used');
+    return true;
 }
 
 /* ---------- Sessions ---------- */
@@ -150,43 +186,68 @@ function public_user(array $u): array {
 
 /* ---------- Login ---------- */
 
-function login(string $email, string $password): array {
+/**
+ * Record a sign-in attempt BEFORE checking the password or code, then count it. Counting first means a burst of
+ * parallel guesses cannot all slip in before the limit is noticed. Unknown emails are limited exactly like real
+ * ones, so the answer never reveals which accounts exist. Returns the attempt id; a successful sign-in clears it.
+ */
+function begin_attempt(string $who, int $perAccount): int {
     $pdo = db();
     $ip = client_ip();
-    $since = gmdate('Y-m-d H:i:s', time() - 15 * 60);
+    $pdo->prepare('INSERT INTO login_attempts (ip, email, at) VALUES (?,?,?)')->execute([$ip, $who, now()]);
+    $id = (int)$pdo->lastInsertId();
+    $since = gmdate('Y-m-d H:i:s', time() - LOCK_MINUTES * 60);
+    $count = function (string $where, array $args) use ($pdo, $since, $id): int {
+        $st = $pdo->prepare("SELECT COUNT(*) FROM login_attempts WHERE at > ? AND id <= ? AND $where");
+        $st->execute([$since, $id, ...$args]);
+        return (int)$st->fetchColumn();
+    };
+    if ($count('ip = ?', [$ip]) > MAX_ATTEMPTS_PER_IP
+        || $count('email = ? AND ip = ?', [$who, $ip]) > MAX_FAILS_PER_ACCOUNT
+        || $count('email = ?', [$who]) > $perAccount) {
+        // Refused attempts are not counted, so waiting really does end the block
+        $pdo->prepare('DELETE FROM login_attempts WHERE id = ?')->execute([$id]);
+        fail(429, 'Too many attempts. Try again in 15 minutes.');
+    }
+    return $id;
+}
+
+function clear_attempts(string $email): void {
+    db()->prepare('DELETE FROM login_attempts WHERE email IN (?, ?)')->execute([$email, '2fa:' . $email]);
+}
+
+/** Emails currently blocked by too many failed attempts (for the Users screen). */
+function locked_emails(): array {
+    $st = db()->prepare('SELECT email, COUNT(*) AS n FROM login_attempts WHERE at > ? GROUP BY email');
+    $st->execute([gmdate('Y-m-d H:i:s', time() - LOCK_MINUTES * 60)]);
+    $out = [];
+    foreach ($st->fetchAll() as $r) if ((int)$r['n'] >= MAX_FAILS_PER_ACCOUNT) $out[] = preg_replace('/^2fa:/', '', $r['email']);
+    return $out;
+}
+
+function login(string $email, string $password): array {
+    $pdo = db();
+    $email = strtolower($email);
     // Housekeeping: forget old failed attempts and expired sessions
     $pdo->prepare('DELETE FROM login_attempts WHERE at < ?')->execute([gmdate('Y-m-d H:i:s', time() - 7 * 86400)]);
     $pdo->prepare('DELETE FROM sessions WHERE last_seen < ?')->execute([gmdate('Y-m-d H:i:s', time() - 2 * 86400)]);
-    $st = $pdo->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND at > ?');
-    $st->execute([$ip, $since]);
-    if ((int)$st->fetchColumn() >= MAX_ATTEMPTS_PER_IP) fail(429, 'Too many attempts. Try again in 15 minutes.');
+    begin_attempt($email, MAX_FAILS_ALL_ADDRESSES);
 
     $st = $pdo->prepare('SELECT * FROM users WHERE email = ?');
-    $st->execute([strtolower($email)]);
+    $st->execute([$email]);
     $u = $st->fetch();
 
-    // Always spend time hashing so response time doesn't reveal whether the email exists
-    $hash = $u['password_hash'] ?? hash_password(random_token(8));
-    $ok = password_verify($password, $hash);
-
-    if ($u && $u['locked_until'] && strtotime($u['locked_until'] . ' UTC') > time()) {
-        fail(423, 'Account temporarily locked after failed attempts. Try again later.');
-    }
+    // Always check one hash, so response time doesn't reveal whether the email exists
+    $dummy = defined('PASSWORD_ARGON2ID') ? DUMMY_HASH : '$2y$10$' . str_repeat('a', 53);
+    $ok = password_verify($password, ($u['password_hash'] ?? null) ?: $dummy);
     if (!$u || !$u['active'] || !$u['password_hash'] || !$ok) {
-        $pdo->prepare('INSERT INTO login_attempts (ip, email, at) VALUES (?,?,?)')->execute([$ip, strtolower($email), now()]);
-        if ($u) {
-            $fails = (int)$u['failed_logins'] + 1;
-            $lock = $fails >= MAX_FAILS_PER_ACCOUNT ? gmdate('Y-m-d H:i:s', time() + LOCK_MINUTES * 60) : null;
-            $pdo->prepare('UPDATE users SET failed_logins = ?, locked_until = ? WHERE id = ?')
-                ->execute([$lock ? 0 : $fails, $lock, $u['id']]);
-            if ($lock) audit((int)$u['id'], 'account_locked');
-        }
+        audit($u ? (int)$u['id'] : null, 'login_failed', $email);
         fail(401, 'Email or password is incorrect');
     }
     if (password_needs_rehash($u['password_hash'], defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT)) {
         $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([hash_password($password), $u['id']]);
     }
-    $pdo->prepare('UPDATE users SET failed_logins = 0, locked_until = NULL WHERE id = ?')->execute([$u['id']]);
+    $pdo->prepare('DELETE FROM login_attempts WHERE email = ?')->execute([$email]);
     destroy_session();
     $pending = (bool)$u['totp_enabled'];
     $sess = create_session((int)$u['id'], $pending);
@@ -200,17 +261,17 @@ function login(string $email, string $password): array {
 function complete_2fa(string $code): array {
     $s = current_session(true);
     if (!$s || !$s['pending_2fa']) fail(401, 'Not signed in');
-    $cnt = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND at > ?');
-    $cnt->execute([client_ip(), gmdate('Y-m-d H:i:s', time() - 15 * 60)]);
-    if ((int)$cnt->fetchColumn() >= MAX_ATTEMPTS_PER_IP) { destroy_session(); fail(429, 'Too many attempts. Try again in 15 minutes.'); }
     if (strtotime($s['created_at'] . ' UTC') < time() - 300) { destroy_session(); fail(401, 'Sign-in expired. Start again.'); }
+    // Whoever gets here already knows the password: allow only a few codes per account, from any address
+    begin_attempt('2fa:' . $s['email'], MAX_FAILS_PER_ACCOUNT);
     $st = db()->prepare('SELECT * FROM users WHERE id = ?');
     $st->execute([$s['user_id']]);
     $u = $st->fetch();
-    if (!$u['totp_secret'] || !totp_verify($u['totp_secret'], $code)) {
-        db()->prepare('INSERT INTO login_attempts (ip, email, at) VALUES (?,?,?)')->execute([client_ip(), $u['email'], now()]);
+    if (!$u['totp_secret'] || !(totp_accept((int)$u['id'], $u['totp_secret'], $code) || use_recovery_code((int)$u['id'], $code))) {
+        audit((int)$u['id'], 'login_failed_2fa', $u['email']);
         fail(401, 'Invalid code');
     }
+    clear_attempts($u['email']);
     // New session id after 2FA (prevents fixation of the half-authenticated session)
     destroy_session();
     $sess = create_session((int)$u['id'], false);
@@ -238,5 +299,6 @@ function consume_setup_token(string $token, string $password): void {
     db()->prepare('UPDATE users SET password_hash = ?, setup_token_hash = NULL, setup_expires = NULL, failed_logins = 0, locked_until = NULL WHERE id = ?')
         ->execute([hash_password($password), $u['id']]);
     db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$u['id']]);
+    clear_attempts($u['email']);
     audit((int)$u['id'], 'password_set');
 }

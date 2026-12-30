@@ -16,7 +16,7 @@ async function loadContent(timeoutMs = 2500) {
   const ctrl = typeof AbortController === 'function' ? new AbortController() : null
   const t = ctrl && setTimeout(() => ctrl.abort(), timeoutMs)
   try {
-    const res = await fetch(PREVIEW ? '/cms/api/preview' : '/content/site.json', { cache: 'no-cache', credentials: PREVIEW ? 'same-origin' : 'omit', ...(ctrl ? { signal: ctrl.signal } : {}) })
+    const res = await fetch(PREVIEW ? '/cms/api/preview' : '/content/site.json', { ...(PREVIEW ? { cache: 'no-store' } : {}), credentials: 'same-origin', ...(ctrl ? { signal: ctrl.signal } : {}) })
     if (!res.ok) return {}
     const data = await res.json()
     return data && typeof data === 'object' ? data : {}
@@ -78,7 +78,10 @@ if (IN_CMS_FRAME) {
 
 function installPicker() {
   const style = document.createElement('style')
-  style.textContent = '.cms-hover{outline:2px dashed #153c35!important;outline-offset:2px;cursor:pointer!important}'
+  // The page is redrawn on every change, so the top banner's fade-in never runs again: show it straight away
+  const hero = ':is(.ap-hero,.sp-hero,.tech-hero,.ep-hero,.cases-hero,.faq-hero,.contact-hero)'
+  const homeHero = '.hp-hero-copy :is(h1,.hp-pill),.hp-scroll'
+  style.textContent = `${hero},${hero} :is(h1,p),${homeHero}{opacity:1!important;animation:none!important}` + '.cms-hover{outline:2px dashed #1a1a1a!important;outline-offset:2px;cursor:pointer!important}'
   document.head.appendChild(style)
   let last = null
   const target = (n) => {

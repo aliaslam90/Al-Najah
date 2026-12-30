@@ -6,7 +6,7 @@
   },
   "hero": {
    "video": "/assets/hero-web-CRLsv-6o.mp4",
-   "posterImage": "/assets/home/424-2387-img-photo160681184168923dfddce3e95.png",
+   "posterImage": "/assets/home/424-2387-img-photo160681184168923dfddce3e95.webp",
    "intro": "Al Najah Dental Lab..",
    "titleHtml": "The Silent Art Behind<br>Every Confident Smile",
    "button": "Start a Case",
@@ -36,7 +36,7 @@
    "titleHtml": "Built on Craft.<br><i>Driven by Care.</i>",
    "text": "At Al Najah Dental Lab, our technicians bring together skilled craftsmanship, advanced technology, and an eye for natural aesthetics. Working closely with clinicians, we refine every detail to create restorations that reflect the patient's individuality and the dentist's vision.",
    "button": "About Our Lab",
-   "buttonLink": "/about.html",
+   "buttonLink": "/about",
    "cards": [
     {
      "label": "Our Vision",
@@ -63,7 +63,7 @@
    "titleHtml": "Technology that earns<br><i>clinical confidence.</i>",
    "text": "Every restoration runs through a fully digital pipeline of scanning, design, milling, and printing, operated by technicians who treat the software as a tool, not a shortcut.",
    "linkText": "Explore our technology",
-   "linkHref": "/technology.html",
+   "linkHref": "/technology",
    "items": [
     {
      "iconImage": "/assets/home/424-2494-img-svg1.svg",
@@ -96,7 +96,7 @@
    "kicker": "Featured Cases",
    "titleHtml": "Selected work, with the clinical<br><i>detail that matters.</i>",
    "linkText": "View full case studies",
-   "linkHref": "/cases.html",
+   "linkHref": "/cases",
    "items": [
     {
      "image": "/assets/home/updated-anterior-20261006.webp",
@@ -134,35 +134,35 @@
      "titleItalic": "Prosthetics",
      "text": "Crowns, bridges, and inlays crafted with precision for lasting aesthetics and function.",
      "badge": "Most Requested",
-     "link": "/services.html"
+     "link": "/services"
     },
     {
      "title": "Removable Prosthetics",
      "titleItalic": "",
      "text": "Complete and partial dentures designed for comfort, fit, and natural appearance.",
      "badge": "",
-     "link": "/services.html"
+     "link": "/services"
     },
     {
      "title": "Implant Solutions",
      "titleItalic": "",
      "text": "Custom abutments, screw-retained crowns, and implant-supported bridges.",
      "badge": "",
-     "link": "/services.html"
+     "link": "/services"
     },
     {
      "title": "Aesthetic and Cosmetic",
      "titleItalic": "",
      "text": "Veneers, smile design, and layered restorations for exceptional cosmetic results.",
      "badge": "",
-     "link": "/services.html"
+     "link": "/services"
     },
     {
      "title": "Orthodontic Appliances",
      "titleItalic": "",
      "text": "Retainers, aligners, and functional appliances fabricated to specification.",
      "badge": "",
-     "link": "/services.html"
+     "link": "/services"
     }
    ]
   },
@@ -286,7 +286,7 @@
    "kicker": "Featured Work",
    "titleHtml": "Precision. Artistry.<br><i>Quiet detail.</i>",
    "button": "View Full Gallery",
-   "buttonLink": "/cases.html"
+   "buttonLink": "/cases"
   },
   "testimonials": {
    "kicker": "Doctor Stories",
@@ -332,7 +332,7 @@
    "text": "From a small lab in Abu Dhabi to the Middle East's most trusted prosthetic partner, built one restoration at a time."
   },
   "story": {
-   "image": "/assets/about-page/lab-interior.png",
+   "image": "/assets/about-page/lab-interior.webp",
    "imageAlt": "Al Najah Dental Lab dental technician hand-finishing a restoration",
    "kicker": "Our Story",
    "titleHtml": "The partner behind <i>every dentist's best work.</i>",
@@ -404,7 +404,7 @@
   "items": [
    {
     "id": "fixed",
-    "image": "/assets/services-page/crowns-bridges.jpg",
+    "image": "/assets/services-page/crowns-bridges.webp",
     "eyebrow": "1 Fixed Prosthetics",
     "title": "Crowns, Bridges & Inlays",
     "description": "Precision-milled and hand-finished crowns and bridges. Each case is matched to clinical context, material, margin, and contour.",
@@ -419,7 +419,7 @@
    },
    {
     "id": "removable",
-    "image": "/assets/services-page/complete-partial-dentures.jpg",
+    "image": "/assets/services-page/complete-partial-dentures.webp",
     "eyebrow": "2 Removable Prosthetics",
     "title": "Complete & Partial Dentures",
     "description": "Digitally designed dentures that fit on first try. Traditional craftsmanship in setup and characterization, modern accuracy in base adaptation.",
@@ -434,7 +434,7 @@
    },
    {
     "id": "implants",
-    "image": "/assets/services-page/implant-solutions.jpg",
+    "image": "/assets/services-page/implant-solutions.webp",
     "eyebrow": "3 Custom Abutments & Restorations",
     "title": "Implant Solutions",
     "description": "Full-arch to single-tooth implant restorations. Screw-retained, cement-retained, and hybrid solutions designed around your implant system.",
@@ -449,7 +449,7 @@
    },
    {
     "id": "aesthetic",
-    "image": "/assets/services-page/veneers-smile-design.jpg",
+    "image": "/assets/services-page/veneers-smile-design.webp",
     "eyebrow": "4 Aesthetic & Cosmetic",
     "title": "Veneers & Smile Design",
     "description": "Layered porcelain and pressed ceramic veneers with hand-stained characterization. Full smile design with digital mockups and try-in stages.",
@@ -464,7 +464,7 @@
    },
    {
     "id": "orthodontic",
-    "image": "/assets/services-page/aligners-retainers-functional.jpg",
+    "image": "/assets/services-page/aligners-retainers-functional.webp",
     "eyebrow": "5 Orthodontic Appliances",
     "title": "Aligners, Retainers & Functional",
     "description": "In-house aligner design and printing, plus a full range of functional and retention appliances. Fast turnaround for active treatment cases.",
@@ -492,7 +492,7 @@
   },
   "showcase": [
    {
-    "image": "/assets/technology-page/scanning.png",
+    "image": "/assets/technology-page/scanning.webp",
     "iconImage": "/assets/technology-page/scan.svg",
     "eyebrow": "Intraoral Scanning",
     "title": "Digital impressions, sub-micron accurate",
@@ -500,7 +500,7 @@
     "machines": []
    },
    {
-    "image": "/assets/technology-page/design.png",
+    "image": "/assets/technology-page/design.webp",
     "iconImage": "/assets/technology-page/design.svg",
     "eyebrow": "Digital Design",
     "title": "Cad/Cam",
@@ -508,7 +508,7 @@
     "machines": []
    },
    {
-    "image": "/assets/technology-page/manufacturing.png",
+    "image": "/assets/technology-page/manufacturing.webp",
     "iconImage": "/assets/technology-page/manufacturing.svg",
     "eyebrow": "Manufacturing",
     "title": "Manufacturing",
@@ -521,7 +521,7 @@
     ]
    },
    {
-    "image": "/assets/technology-page/post-processing.png",
+    "image": "/assets/technology-page/post-processing.webp",
     "iconImage": "/assets/technology-page/printing.svg",
     "eyebrow": "3D Printing",
     "title": "Post-processing",
@@ -647,9 +647,9 @@
     }
    ],
    "primaryButton": "Contact a Technician ↗",
-   "primaryButtonLink": "/contact.html#start",
+   "primaryButtonLink": "/contact#start",
    "secondaryButton": "Read the FAQ",
-   "secondaryButtonLink": "/faq.html"
+   "secondaryButtonLink": "/faq"
   },
   "showCaseForm": true
  },
@@ -747,7 +747,7 @@
    "primaryButton": "Start a Case",
    "primaryButtonLink": "#start",
    "secondaryButton": "Read the FAQ",
-   "secondaryButtonLink": "/faq.html"
+   "secondaryButtonLink": "/faq"
   },
   "showCaseForm": true
  },
@@ -919,7 +919,7 @@
   "showCaseForm": true
  },
  "collection:cases": {
-  "_note": "Each case study gets its own page at /case-study.html?case=<id>. They also fill the Gallery page and the moving photo strip on the home page.",
+  "_note": "Each case study gets its own page at /case-study?case=<id>. They also fill the Gallery page and the moving photo strip on the home page.",
   "items": [
    {
     "id": "anterior-veneers",
@@ -1100,31 +1100,31 @@
    },
    {
     "label": "About Us",
-    "href": "/about.html"
+    "href": "/about"
    },
    {
     "label": "Products & Services",
-    "href": "/services.html"
+    "href": "/services"
    },
    {
     "label": "Technology",
-    "href": "/technology.html"
+    "href": "/technology"
    },
    {
     "label": "Education",
-    "href": "/education.html"
+    "href": "/education"
    },
    {
     "label": "Gallery",
-    "href": "/cases.html"
+    "href": "/cases"
    },
    {
     "label": "FAQ",
-    "href": "/faq.html"
+    "href": "/faq"
    },
    {
     "label": "Contact Us",
-    "href": "/contact.html"
+    "href": "/contact"
    }
   ],
   "orderButton": "Order Now",
@@ -1141,19 +1141,19 @@
     "links": [
      {
       "label": "About Us",
-      "href": "/about.html"
+      "href": "/about"
      },
      {
       "label": "Gallery",
-      "href": "/cases.html"
+      "href": "/cases"
      },
      {
       "label": "Digital Workflow",
-      "href": "/technology.html"
+      "href": "/technology"
      },
      {
       "label": "Contact",
-      "href": "/contact.html"
+      "href": "/contact"
      }
     ]
    },
@@ -1162,19 +1162,19 @@
     "links": [
      {
       "label": "Fixed Prosthetics",
-      "href": "/services.html"
+      "href": "/services"
      },
      {
       "label": "Implant Solutions",
-      "href": "/services.html"
+      "href": "/services"
      },
      {
       "label": "Aesthetics",
-      "href": "/services.html"
+      "href": "/services"
      },
      {
       "label": "Digital Dentistry",
-      "href": "/technology.html"
+      "href": "/technology"
      }
     ]
    }
@@ -1202,7 +1202,7 @@
   "titleHtml": "Send us your<br>next case.",
   "text": "Partner with Al Najah Dental Lab for precision restorations and end-to-end case support. Submit a brief request, our team responds within one business day.",
   "button": "Start a Case",
-  "buttonLink": "/contact.html",
+  "buttonLink": "/contact",
   "formEyebrow": "[ Case Request ]",
   "nameLabel": "Your name *",
   "namePlaceholder": "Dr. Full Name",

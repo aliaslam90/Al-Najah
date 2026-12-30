@@ -70,7 +70,7 @@ function itemTitle(item: Json, i: number, singular = 'Item'): string {
   return `${singular} ${i + 1}`
 }
 
-const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:border-[#153c35] focus:outline-none focus:ring-2 focus:ring-[#153c35]/15'
+const inputCls = 'w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:border-[#1a1a1a] focus:outline-none focus:ring-2 focus:ring-[#1a1a1a]/15'
 
 function TextInput({ value, onChange, dir, multiline }: { value: string; onChange: (v: string) => void; dir?: 'rtl' | 'ltr'; multiline?: boolean }) {
   const long = multiline || value.length > 90 || value.includes('\n')
@@ -93,7 +93,7 @@ function Bilingual({ value, onChange }: { value: { en: string; ar: string }; onC
       <div>
         <div className="mb-1 flex justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500">
           <span>العربية Arabic</span>
-          {!value.ar && value.en && <span className="font-normal normal-case text-amber-600">empty: English is shown</span>}
+          {!value.ar && value.en && <span className="font-normal normal-case text-neutral-900">empty: English is shown</span>}
         </div>
         <TextInput dir="rtl" value={value.ar} onChange={(ar) => onChange({ ...value, ar })} multiline={multiline} />
       </div>
@@ -127,7 +127,7 @@ function RichText({ value, onChange, dir }: { value: string; onChange: (v: strin
         dir={dir}
         contentEditable
         suppressContentEditableWarning
-        className="prose prose-sm max-w-none min-h-[120px] px-3 py-2 text-sm focus:outline-none [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-blue-700 [&_a]:underline"
+        className="prose prose-sm max-w-none min-h-[120px] px-3 py-2 text-sm focus:outline-none [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-neutral-900 [&_a]:underline"
         onInput={(e) => onChange((e.target as HTMLDivElement).innerHTML)}
       />
     </div>
@@ -142,7 +142,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (v: string) 
         {value ? <img src={value} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="text-slate-300" />}
       </div>
       <div className="flex gap-2">
-        <button type="button" onClick={() => setOpen(true)} className="rounded-md bg-[#153c35] px-3 py-2 text-sm font-medium text-white hover:bg-[#153c35]/90">Change image</button>
+        <button type="button" onClick={() => setOpen(true)} className="rounded-md bg-[#1a1a1a] px-3 py-2 text-sm font-medium text-white hover:bg-[#1a1a1a]/90">Change image</button>
       </div>
       {open && <MediaPicker kind="image" onClose={() => setOpen(false)} onPick={(url) => { onChange(url); setOpen(false) }} />}
     </div>
@@ -164,7 +164,7 @@ function CasePicker({ value, onChange }: { value: string; onChange: (v: string) 
         {!opts.some((o) => o.id === value) && <option value={value}>{value || 'Choose a case study'}</option>}
         {opts.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}
       </select>
-      <p className="mt-1 text-xs text-slate-500">Clicking the photo opens /case-study.html?case={value}</p>
+      <p className="mt-1 text-xs text-slate-500">Clicking the photo opens /case-study?case={value}</p>
     </div>
   )
 }
@@ -189,7 +189,7 @@ function VideoField({ value, onChange }: { value: string; onChange: (v: string) 
       </div>
       <input ref={ref} type="file" accept="video/mp4" hidden onChange={(e) => upload(e.target.files?.[0])} />
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" disabled={busy} onClick={() => ref.current?.click()} className="inline-flex items-center gap-2 rounded-md bg-[#153c35] px-3 py-2 text-sm font-medium text-white hover:bg-[#153c35]/90 disabled:opacity-60">
+        <button type="button" disabled={busy} onClick={() => ref.current?.click()} className="inline-flex items-center gap-2 rounded-md bg-[#1a1a1a] px-3 py-2 text-sm font-medium text-white hover:bg-[#1a1a1a]/90 disabled:opacity-60">
           <Upload size={15} /> {busy ? 'Uploading… please wait' : 'Upload new video'}
         </button>
         <button type="button" onClick={() => setOpen(true)} className="rounded-md border px-3 py-2 text-sm hover:bg-slate-50">Pick an uploaded video</button>
@@ -205,7 +205,7 @@ function Labeled({ label, children, hint }: { label: string; children: React.Rea
     <label className="block">
       <div className="mb-1 text-[13px] font-medium text-slate-700">{label}</div>
       {children}
-      {hint && <p className="mt-1 text-xs text-sky-700">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-neutral-900">{hint}</p>}
     </label>
   )
 }
@@ -299,7 +299,7 @@ export function FieldEditor({ name, value, onChange, depth = 0 }: { name: string
     if (depth === 0) return body
     return (
       <fieldset className="rounded-lg border border-slate-200 bg-slate-50/60 p-4">
-        <legend className="px-1 text-sm font-semibold text-[#153c35]">{label}</legend>
+        <legend className="px-1 text-sm font-semibold text-[#1a1a1a]">{label}</legend>
         {(value as any)._note && <p className="mb-3 text-xs text-slate-500">{(value as any)._note}</p>}
         {body}
       </fieldset>
@@ -383,7 +383,7 @@ function ListEditorInner({ name, value, onChange, depth, parentSection }: { name
           )
         })}
       </div>
-      {!fixed && <button type="button" onClick={() => { onChange([...value, template]); setOpen(value.length) }} className="mt-2 inline-flex items-center gap-1 rounded-md border border-dashed border-slate-400 px-3 py-1.5 text-sm text-slate-700 hover:border-[#153c35] hover:text-[#153c35]">
+      {!fixed && <button type="button" onClick={() => { onChange([...value, template]); setOpen(value.length) }} className="mt-2 inline-flex items-center gap-1 rounded-md border border-dashed border-slate-400 px-3 py-1.5 text-sm text-slate-700 hover:border-[#1a1a1a] hover:text-[#1a1a1a]">
         <Plus size={15} /> Add {singular.toLowerCase()}
       </button>}
     </div>

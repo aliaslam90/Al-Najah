@@ -56,7 +56,7 @@ After the first publish, the CMS rewrites `sitemap.xml` on every publish, built 
 - The admin opens on **Home**. Each page shows its sections as numbered tabs in the same order as the website. A live preview of the page sits on the right: changes show there as you type, and clicking any text or photo in it jumps to the box that holds it.
 - **Website pages:** Home, About Us, Products & Services, Technology, Education, Gallery, Case study page layout, FAQ, Contact Us. **Case studies:** add, duplicate, reorder, hide or delete cases (each gets `/case-study.html?case=<id>` and appears in the Gallery and the home page strip). **On every page:** header & menu, footer, the “Start a Case” box & form (labels, case types, messages). **Lab details** (admins): phone, WhatsApp, email, address, hours, map address and social links, used across the whole site.
 - Every list (stats, cards, steps, FAQs, partner logos, testimonials, services…) can be added to, reordered, hidden or deleted. Each item has an eye button to hide it without deleting it.
-- **Save draft** keeps changes private. **Publish** makes them live at once. To check a draft first, sign in to the admin, then open any page with `?preview=1` (e.g. `/about.html?preview=1`).
+- **Save draft** keeps changes private. **Publish** makes them live at once. To check a draft first, sign in to the admin, then open any page with `?preview=1` (e.g. `/about?preview=1`).
 - **History** lists every published version. Admins can load an old version back into the draft and publish it.
 - The page `<head>` metadata (Google/WhatsApp previews, structured data) is static in each `.html` file; the page title and description shown in the browser come from each page's **Google search result** section.
 
@@ -78,3 +78,7 @@ CMS_CONFIG=$PWD/.cms-data/config.php php cms/setup.php publish
 3. Run `npm run cms:seed`, then on the server `php cms/setup.php seed cms/seed/content.json` (adds new documents only). New fields inside existing documents show their default until someone edits them.
 
 Plain-English section and field names live in `src/admin/labels.ts`; the admin menu is `src/admin/registry.ts`. Field naming drives the editor: `…Html` → rich text; `image`/`…Image`/`logo` → image picker; `video` → video upload; `…Link`/`href` → link (must start with `/`, `#`, `https://`, `mailto:` or `tel:`); `caseId` → case-study dropdown; `id` → URL name; `true/false` → checkbox; arrays → repeatable lists.
+
+## Page addresses
+
+Pages have no `.html` in their address (`/about`, `/case-study?case=<id>`). The files are still `about.html` etc.; the rules in `public/.htaccess` map one to the other and permanently redirect old `.html` links. Links saved in the CMS before December 2026 are cleaned when read (`clean_page_links()` in `cms/lib/content.php`, `cleanPath()` in `src/site/render.js`). A new page's name must be added to all three.
