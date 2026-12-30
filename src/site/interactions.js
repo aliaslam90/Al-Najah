@@ -497,7 +497,7 @@ export function initInteractions() {
                     T = performance.now(),
                     D = (q) => {
                       const F = q - T,
-                        j = Math.min(F / P, 1),
+                        j = Math.max(0, Math.min(F / P, 1)),
                         U = 1 - Math.pow(1 - j, 3);
                       let R = Math.round(U * v);
                       (x

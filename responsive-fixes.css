@@ -50,3 +50,15 @@ button:disabled { cursor:wait; opacity:.65; }
   border-radius:50%;
   background:currentColor;
 }
+
+/* Case study: readable back button on pale photos, and the page for a case that does not exist */
+.cd-hero-copy > a { background:rgba(20,23,30,.6); }
+.cd-missing { padding:140px 32px 110px; text-align:center; }
+.cd-missing h1 { font-size:clamp(38px,5vw,60px); }
+.cd-missing p { margin:20px auto 32px; max-width:520px; color:var(--muted); }
+.cd-missing .btn { background:#33333d; color:#fff; }
+
+/* Comfortable tap height for contact links on phones */
+@media (max-width:900px) {
+  .contact-detail a, .contact-map-link { min-height:24px; line-height:24px; }
+}

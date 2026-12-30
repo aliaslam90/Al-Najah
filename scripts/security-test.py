@@ -184,7 +184,7 @@ def run():
     check('after losing every table, a database backup brings the CMS back complete', lost != 200 and count() == before and a.req('GET', '/docs/page:home')[1] == docs, f'{len(tables)} tables, rows {before}')
     sql("UPDATE sessions SET last_seen='2020-01-01 00:00:00'"); check('idle session expires', a.req('GET', '/docs')[0] == 401)
     print('\n# Contact form')
-    f = Client(); H = {'Origin': 'https://alnajahlab.com'}; base = {'type': 'case', 'name': 'Test', 'email': 'visitor@example.test', 'phone': '050', 'clinic': '<b>x</b>', 'service': 'Crowns'}
+    f = Client(); H = {'Origin': 'https://alnajahlab.com'}; base = {'type': 'case', 'name': 'Test', 'email': 'visitor@example.test', 'phone': '+971 50 000 0000', 'clinic': '<b>x</b>', 'service': 'Crowns'}
     post = lambda d, h=H: f.req('POST', '/api/send-email.php', d, headers=h, api=False)
     check('form refuses other websites', post(base, {'Origin': 'https://evil.example'})[0] == 403)
     check('form works on its own address', post({**base, 'email': 'bad'}, {'Origin': f'http://127.0.0.1:{WEB}'})[0] == 422)
@@ -192,6 +192,10 @@ def run():
     check('spam trap refuses bots', post({**base, 'website': 'x'})[0] == 422); check('no mail sent for refused forms', not MAIL.exists())
     sent = post(base); check('valid enquiry is emailed and saved', sent[0] == 200 and MAIL.exists() and sql("SELECT CONCAT(name,'/',email_sent) FROM submissions") == 'Test/1', sent[1])
     codes = [post(base)[0] for _ in range(6)]; check('form limited to 5 per 10 minutes', codes[-1] == 429, codes)
+    check('phone number with letters refused', post({**base, 'phone': 'abcdefg'})[0] == 422)
+    for x in (T / 'tmp').glob('alnajah-mail-*'): x.unlink()
+    MAIL.unlink(); MAIL.mkdir()  # the mail command now fails
+    r = post({**base, 'name': 'NoMail'}); check('enquiry is kept and marked when the email fails', r[0] == 200 and sql("SELECT email_sent FROM submissions WHERE name='NoMail'") == '0', r[1])
     print('\n# Errors'); b = anon.req('GET', '/nope')[2] + anon.req('POST', '/auth/login', raw='[')[2]; check('errors reveal no internals', not re.search(rb'/tmp|SQL|\.php', b), b.decode())
 
 procs = []

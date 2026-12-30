@@ -1,13 +1,13 @@
 {
  "page:home": {
   "seo": {
-   "title": "Al Najah Dental Lab | Precision Dental Restorations UAE",
-   "description": "Premium dental laboratory in Abu Dhabi offering crowns, bridges, implants, veneers, dentures, aligners and fully digital dental workflows."
+   "title": "Dental Lab in Abu Dhabi, UAE | Al Najah Dental Lab",
+   "description": "Abu Dhabi dental laboratory for crowns, bridges, implants, veneers, dentures and aligners. Digital workflow, skilled technicians. Send us your next case."
   },
   "hero": {
    "video": "/assets/hero-web-CRLsv-6o.mp4",
    "posterImage": "/assets/home/424-2387-img-photo160681184168923dfddce3e95.webp",
-   "intro": "Al Najah Dental Lab..",
+   "intro": "Al Najah Dental Lab",
    "titleHtml": "The Silent Art Behind<br>Every Confident Smile",
    "button": "Start a Case",
    "buttonLink": "#start",
@@ -73,7 +73,7 @@
     {
      "iconImage": "/assets/home/424-2494-img-svg2.svg",
      "title": "Digital Design",
-     "text": "Restorations designed by senior technicians in Software with full version control."
+     "text": "Restorations designed by senior technicians in CAD software with full version control."
     },
     {
      "iconImage": "/assets/home/424-2494-img-svg3.svg",
@@ -323,8 +323,8 @@
  },
  "page:about": {
   "seo": {
-   "title": "About Us | Al Najah Dental Lab",
-   "description": ""
+   "title": "About Al Najah Dental Lab | Abu Dhabi Since 2012",
+   "description": "Meet the Abu Dhabi dental lab behind the smile: skilled technicians, digital precision and careful hand finishing since 2012."
   },
   "hero": {
    "kicker": "About Al Najah Dental Lab",
@@ -393,8 +393,8 @@
  },
  "page:services": {
   "seo": {
-   "title": "Products & Services | Al Najah Dental Lab",
-   "description": ""
+   "title": "Crowns, Implants & Dentures | Dental Lab Services UAE",
+   "description": "Fixed and removable prosthetics, implant restorations, veneers and orthodontic appliances for clinics across the UAE, made by Al Najah Dental Lab."
   },
   "hero": {
    "kicker": "Products & Services",
@@ -414,7 +414,7 @@
      "PFM and full-cast crowns",
      "Anterior and posterior bridges",
      "Inlays, onlays, and overlays",
-     "Maryland and bridges"
+     "Maryland bridges"
     ]
    },
    {
@@ -482,8 +482,8 @@
  },
  "page:technology": {
   "seo": {
-   "title": "Technology | Al Najah Dental Lab",
-   "description": ""
+   "title": "CAD/CAM Milling & 3D Printing | Digital Dental Lab UAE",
+   "description": "How Al Najah Dental Lab works: open STL scans, CAD design, in-house milling, 3D printing and three quality checks on every restoration."
   },
   "hero": {
    "eyebrow": "Technology",
@@ -655,8 +655,8 @@
  },
  "page:education": {
   "seo": {
-   "title": "Education | Al Najah Dental Lab",
-   "description": ""
+   "title": "How to Send a Dental Lab Case | Al Najah Dental Lab",
+   "description": "What to include with your case: scans, bite registration, shade photos and prescription, plus turnaround times and technician support."
   },
   "hero": {
    "kicker": "Resources & Support",
@@ -680,7 +680,7 @@
     {
      "iconImage": "/assets/education-page/review.svg",
      "title": "Review the design",
-     "text": "Receive a 3D Exceed preview within 24 hours. Approve or request adjustments before manufacturing begins."
+     "text": "Receive a 3D preview within 24 hours. Approve or request adjustments before manufacturing begins."
     },
     {
      "iconImage": "/assets/education-page/receive.svg",
@@ -753,8 +753,8 @@
  },
  "page:cases": {
   "seo": {
-   "title": "Gallery | Al Najah Dental Lab",
-   "description": ""
+   "title": "Dental Restoration Gallery | Al Najah Dental Lab UAE",
+   "description": "See veneers, zirconia crowns, implant bridges, dentures and aligners made by Al Najah Dental Lab in Abu Dhabi."
   },
   "hero": {
    "eyebrow": "Our Craft",
@@ -792,7 +792,7 @@
   "backText": "← Back to case studies",
   "overviewEyebrow": "Case Overview",
   "overviewTitle": "Precision built around the patient.",
-  "overviewText": "This representative case study demonstrates the collaborative planning, material control, and documented quality checks behind every Al Najah Dental Lab restoration. The clinical details are placeholder content ready for your final case notes.",
+  "overviewText": "This representative case study demonstrates the collaborative planning, material control, and documented quality checks behind every Al Najah Dental Lab restoration.",
   "factLabels": {
    "restoration": "Restoration",
    "material": "Material",
@@ -814,16 +814,18 @@
    "Final quality control"
   ],
   "nextLabel": "Next case study",
+  "notFoundTitle": "Case study not found",
+  "notFoundText": "This case may have been moved or removed. Please choose another one from the gallery.",
   "showCaseForm": true
  },
  "page:faq": {
   "seo": {
-   "title": "FAQ | Al Najah Dental Lab",
-   "description": ""
+   "title": "Dental Lab FAQ: Turnaround, Files & Pricing | Al Najah",
+   "description": "Answers for clinicians on sending cases, scan files, turnaround times, materials, shade matching, delivery and remakes."
   },
   "hero": {
    "eyebrow": "FAQ",
-   "title": "Questions, answered by master technician.",
+   "title": "Questions, answered by master technicians.",
    "textHtml": "The most common things clinicians ask before their first case. If yours is not <br>here, reach out and we will respond within one business day."
   },
   "groups": [
@@ -904,8 +906,8 @@
  },
  "page:contact": {
   "seo": {
-   "title": "Contact Us | Al Najah Dental Lab",
-   "description": ""
+   "title": "Contact Al Najah Dental Lab | Abu Dhabi, UAE",
+   "description": "Call, WhatsApp or send a case request to Al Najah Dental Lab in Abu Dhabi. Open Sunday to Friday, 09:00 to 20:00."
   },
   "_note": "Phone, WhatsApp, email, address and hours are under Clinic details.",
   "hero": {
@@ -927,7 +929,7 @@
     "category": "aesthetic",
     "categoryLabel": "Aesthetic",
     "image": "/assets/cases-page/updated-anterior-20261006.webp",
-    "restoration": "8",
+    "restoration": "8 veneers",
     "material": "Lithium disilicate",
     "workflow": "Digital scan · Pressed ceramic",
     "turnaround": "7 working days",
@@ -941,7 +943,7 @@
     "category": "implants",
     "categoryLabel": "Implants",
     "image": "/assets/cases-page/updated-full-arch-20261006.webp",
-    "restoration": "12",
+    "restoration": "12 units",
     "material": "Multilayer zirconia",
     "workflow": "Scan bodies · CAD/CAM",
     "turnaround": "10 working days",
@@ -955,7 +957,7 @@
     "category": "fixed",
     "categoryLabel": "Fixed",
     "image": "/assets/cases-page/updated-posterior-20261006.webp",
-    "restoration": "4",
+    "restoration": "4 crowns",
     "material": "High-translucency zirconia",
     "workflow": "Intraoral scan · Milled",
     "turnaround": "4 working days",
@@ -983,7 +985,7 @@
     "category": "implants",
     "categoryLabel": "Implants",
     "image": "/assets/cases-page/updated-implant-bridge-20261006.webp",
-    "restoration": "6",
+    "restoration": "6 units",
     "material": "Zirconia / titanium",
     "workflow": "Scan body · Verification model",
     "turnaround": "8 working days",
@@ -997,7 +999,7 @@
     "category": "aesthetic",
     "categoryLabel": "Aesthetic",
     "image": "/assets/cases-page/updated-smile-design-20261006.webp",
-    "restoration": "10",
+    "restoration": "10 veneers",
     "material": "Lithium disilicate",
     "workflow": "DSD · Mock-up · Pressed",
     "turnaround": "9 working days",
@@ -1011,7 +1013,7 @@
     "category": "fixed",
     "categoryLabel": "Fixed",
     "image": "/assets/cases-page/updated-layered-crowns-20261006.webp",
-    "restoration": "3",
+    "restoration": "3 crowns",
     "material": "Layered zirconia",
     "workflow": "Digital design · Hand layer",
     "turnaround": "7 working days",
@@ -1067,7 +1069,7 @@
     "category": "aesthetic",
     "categoryLabel": "Aesthetic",
     "image": "/assets/cases-page/updated-veneers-20261006.webp",
-    "restoration": "6",
+    "restoration": "6 veneers",
     "material": "Feldspathic ceramic",
     "workflow": "Wax-up · Refractory layer",
     "turnaround": "8 working days",
@@ -1081,7 +1083,7 @@
     "category": "implants",
     "categoryLabel": "Implants",
     "image": "/assets/cases-page/updated-abutments-20261006.webp",
-    "restoration": "2",
+    "restoration": "2 abutments",
     "material": "Grade 5 titanium",
     "workflow": "Scan body · CAD/CAM",
     "turnaround": "5 working days",

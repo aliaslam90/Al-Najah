@@ -36,6 +36,7 @@ $body = "Website enquiry\nEmail: $email\n";
 if ($type === 'case') {
     $name = field($data, 'name'); $phone = field($data, 'phone', 60);
     if ($name === '' || $phone === '') respond(422, false, 'Name and phone required.');
+    if (!preg_match('/^[0-9٠-٩+() .\-]{6,30}$/u', $phone)) respond(422, false, 'Valid phone number required.');
     $body .= "Name: $name\nPhone: $phone\nClinic: " . field($data, 'clinic') . "\nService: " . field($data, 'service') . "\n";
 }
 // Serialize submissions from each IP and limit to five attempts per ten minutes.
@@ -59,6 +60,8 @@ $headers = "From: Al Najah Dental Lab <info@alnajahlab.com>\r\nReply-To: $email\
 if (!function_exists('mail') || !@mail('info@alnajahlab.com', $subject, $body, $headers)) {
     error_log('Al Najah website: mail transport rejected a ' . $type . ' enquiry.');
     api_inbox_sent($inboxId, false);
+    // Saved in the CMS Inbox, where it is marked as not emailed: the enquiry is not lost, so do not ask the visitor to send it again
+    if ($inboxId) respond(200, true, 'Enquiry saved.');
     respond(503, false, 'Mail service unavailable.');
 }
 api_inbox_sent($inboxId, true);

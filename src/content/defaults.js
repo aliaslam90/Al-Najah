@@ -110,11 +110,11 @@ export const globalCaseForm = {
 // ─── Pages ────────────────────────────────────────────────────────────────
 
 export const pageHome = {
-  seo: { title: 'Al Najah Dental Lab | Precision Dental Restorations UAE', description: 'Premium dental laboratory in Abu Dhabi offering crowns, bridges, implants, veneers, dentures, aligners and fully digital dental workflows.' },
+  seo: { title: 'Dental Lab in Abu Dhabi, UAE | Al Najah Dental Lab', description: 'Abu Dhabi dental laboratory for crowns, bridges, implants, veneers, dentures and aligners. Digital workflow, skilled technicians. Send us your next case.' },
   hero: {
     video: '/assets/hero-web-CRLsv-6o.mp4',
     posterImage: H + '424-2387-img-photo160681184168923dfddce3e95.webp',
-    intro: 'Al Najah Dental Lab..',
+    intro: 'Al Najah Dental Lab',
     titleHtml: 'The Silent Art Behind<br>Every Confident Smile',
     button: 'Start a Case',
     buttonLink: '#start',
@@ -153,7 +153,7 @@ export const pageHome = {
     linkHref: '/technology',
     items: [
       { iconImage: H + '424-2494-img-svg1.svg', title: 'Intraoral Scanning', text: 'Open-system digital impressions with sub-micron accuracy from any major scanner.' },
-      { iconImage: H + '424-2494-img-svg2.svg', title: 'Digital Design', text: 'Restorations designed by senior technicians in Software with full version control.' },
+      { iconImage: H + '424-2494-img-svg2.svg', title: 'Digital Design', text: 'Restorations designed by senior technicians in CAD software with full version control.' },
       { iconImage: H + '424-2494-img-svg3.svg', title: 'CAD/CAM', text: 'End-to-end computer-aided design and manufacturing for consistent, repeatable results.' },
       { iconImage: H + '424-2494-img-svg4.svg', title: 'Milling Technologies', text: 'Six-axis wet and dry milling across zirconia, titanium, and PMMA.' },
       { iconImage: H + '424-2494-img-svg5.svg', title: '3D Printing', text: 'In-house printing of models, surgical guides, and try-ins often overnight.' },
@@ -263,7 +263,7 @@ export const pageHome = {
 }
 
 export const pageAbout = {
-  seo: { title: 'About Us | Al Najah Dental Lab', description: '' },
+  seo: { title: 'About Al Najah Dental Lab | Abu Dhabi Since 2012', description: 'Meet the Abu Dhabi dental lab behind the smile: skilled technicians, digital precision and careful hand finishing since 2012.' },
   hero: {
     kicker: 'About Al Najah Dental Lab',
     titleHtml: 'The Quiet Art Behind <i>Every Confident Smile</i>',
@@ -302,7 +302,7 @@ export const pageAbout = {
 }
 
 export const pageServices = {
-  seo: { title: 'Products & Services | Al Najah Dental Lab', description: '' },
+  seo: { title: 'Crowns, Implants & Dentures | Dental Lab Services UAE', description: 'Fixed and removable prosthetics, implant restorations, veneers and orthodontic appliances for clinics across the UAE, made by Al Najah Dental Lab.' },
   hero: {
     kicker: 'Products & Services',
     titleHtml: '200+ Services, <i>Every Case Covered</i>',
@@ -311,7 +311,7 @@ export const pageServices = {
   items: [
     { id: 'fixed', image: '/assets/services-page/crowns-bridges.webp', eyebrow: '1 Fixed Prosthetics', title: 'Crowns, Bridges & Inlays',
       description: 'Precision-milled and hand-finished crowns and bridges. Each case is matched to clinical context, material, margin, and contour.',
-      features: ['Zirconia crowns', 'Lithium disilicate (e.max) crowns', 'PFM and full-cast crowns', 'Anterior and posterior bridges', 'Inlays, onlays, and overlays', 'Maryland and bridges'] },
+      features: ['Zirconia crowns', 'Lithium disilicate (e.max) crowns', 'PFM and full-cast crowns', 'Anterior and posterior bridges', 'Inlays, onlays, and overlays', 'Maryland bridges'] },
     { id: 'removable', image: '/assets/services-page/complete-partial-dentures.webp', eyebrow: '2 Removable Prosthetics', title: 'Complete & Partial Dentures',
       description: 'Digitally designed dentures that fit on first try. Traditional craftsmanship in setup and characterization, modern accuracy in base adaptation.',
       features: ['Conventional complete dentures', 'Digital CAD/CAM dentures', 'Cast partial frameworks', 'Flexible Dentures', 'Implant-retained overdentures', 'Immediate and transitional dentures'] },
@@ -329,7 +329,7 @@ export const pageServices = {
 }
 
 export const pageTechnology = {
-  seo: { title: 'Technology | Al Najah Dental Lab', description: '' },
+  seo: { title: 'CAD/CAM Milling & 3D Printing | Digital Dental Lab UAE', description: 'How Al Najah Dental Lab works: open STL scans, CAD design, in-house milling, 3D printing and three quality checks on every restoration.' },
   hero: {
     eyebrow: 'Technology',
     title: 'Digital workflow, human judgment.',
@@ -392,7 +392,7 @@ export const pageTechnology = {
 }
 
 export const pageEducation = {
-  seo: { title: 'Education | Al Najah Dental Lab', description: '' },
+  seo: { title: 'How to Send a Dental Lab Case | Al Najah Dental Lab', description: 'What to include with your case: scans, bite registration, shade photos and prescription, plus turnaround times and technician support.' },
   hero: {
     kicker: 'Resources & Support',
     title: 'Practical guidance for every case.',
@@ -404,7 +404,7 @@ export const pageEducation = {
     items: [
       { iconImage: E + 'scan.svg', title: 'Prepare the scan', text: 'Capture a clean full-arch scan with clear margins and a bite registration. Add retracted + natural smile photos for aesthetic cases.' },
       { iconImage: E + 'upload.svg', title: 'Upload or send', text: 'Drop open STL files into our partner portal, or arrange impression pickup on our daily Middle East courier route.' },
-      { iconImage: E + 'review.svg', title: 'Review the design', text: 'Receive a 3D Exceed preview within 24 hours. Approve or request adjustments before manufacturing begins.' },
+      { iconImage: E + 'review.svg', title: 'Review the design', text: 'Receive a 3D preview within 24 hours. Approve or request adjustments before manufacturing begins.' },
       { iconImage: E + 'receive.svg', title: 'Receive the case', text: 'Sterile-packed delivery with a signed QC card. We follow up after seating to confirm fit and function.' },
     ],
   },
@@ -435,7 +435,7 @@ export const pageEducation = {
 }
 
 export const pageCases = {
-  seo: { title: 'Gallery | Al Najah Dental Lab', description: '' },
+  seo: { title: 'Dental Restoration Gallery | Al Najah Dental Lab UAE', description: 'See veneers, zirconia crowns, implant bridges, dentures and aligners made by Al Najah Dental Lab in Abu Dhabi.' },
   hero: {
     eyebrow: 'Our Craft',
     title: 'Precision you can see, case by case.',
@@ -458,7 +458,7 @@ export const pageCaseStudy = {
   backText: '← Back to case studies',
   overviewEyebrow: 'Case Overview',
   overviewTitle: 'Precision built around the patient.',
-  overviewText: 'This representative case study demonstrates the collaborative planning, material control, and documented quality checks behind every Al Najah Dental Lab restoration. The clinical details are placeholder content ready for your final case notes.',
+  overviewText: 'This representative case study demonstrates the collaborative planning, material control, and documented quality checks behind every Al Najah Dental Lab restoration.',
   factLabels: { restoration: 'Restoration', material: 'Material', workflow: 'Workflow', turnaround: 'Turnaround', shade: 'Shade' },
   challengeEyebrow: 'The Challenge',
   challengeTitle: 'Clinical brief',
@@ -468,14 +468,16 @@ export const pageCaseStudy = {
   processTitleHtml: 'From scan to final<br><i>with clarity at every step.</i>',
   processSteps: ['Case intake & clinical review', 'Digital design & clinician approval', 'Precision manufacturing', 'Characterization & finishing', 'Final quality control'],
   nextLabel: 'Next case study',
+  notFoundTitle: 'Case study not found',
+  notFoundText: 'This case may have been moved or removed. Please choose another one from the gallery.',
   showCaseForm: true,
 }
 
 export const pageFaq = {
-  seo: { title: 'FAQ | Al Najah Dental Lab', description: '' },
+  seo: { title: 'Dental Lab FAQ: Turnaround, Files & Pricing | Al Najah', description: 'Answers for clinicians on sending cases, scan files, turnaround times, materials, shade matching, delivery and remakes.' },
   hero: {
     eyebrow: 'FAQ',
-    title: 'Questions, answered by master technician.',
+    title: 'Questions, answered by master technicians.',
     textHtml: 'The most common things clinicians ask before their first case. If yours is not <br>here, reach out and we will respond within one business day.',
   },
   groups: [
@@ -505,7 +507,7 @@ export const pageFaq = {
 }
 
 export const pageContact = {
-  seo: { title: 'Contact Us | Al Najah Dental Lab', description: '' },
+  seo: { title: 'Contact Al Najah Dental Lab | Abu Dhabi, UAE', description: 'Call, WhatsApp or send a case request to Al Najah Dental Lab in Abu Dhabi. Open Sunday to Friday, 09:00 to 20:00.' },
   _note: 'Phone, WhatsApp, email, address and hours are under Clinic details.',
   hero: {
     eyebrow: 'Contact Us',
@@ -527,18 +529,18 @@ const c = (id, category, categoryLabel, restoration, title, file, challenge, sol
 export const collectionCases = {
   _note: 'Each case study gets its own page at /case-study?case=<id>. They also fill the Gallery page and the moving photo strip on the home page.',
   items: [
-    c('anterior-veneers', 'aesthetic', 'Aesthetic', '8', 'Anterior Lithium Disilicate Veneers', 'updated-anterior-20261006.webp', 'Create a brighter, more harmonious smile while preserving healthy tooth structure and the patient’s natural character.', 'Eight minimally prepared lithium disilicate veneers were digitally designed, pressed, and individually layered for controlled translucency.', 'Lithium disilicate', 'Digital scan · Pressed ceramic', '7 working days', 'BL3 / custom layering'),
-    c('full-arch-zirconia', 'implants', 'Implants', '12', 'Single Full-Arch Zirconia, Screw-Retained - Cemented', 'updated-full-arch-20261006.webp', 'Restore a fully edentulous arch with stable function, cleansable contours, and natural-looking transition zones.', 'A verification-jig workflow and approved PMMA prototype informed a monolithic zirconia final with layered gingival characterization.', 'Multilayer zirconia', 'Scan bodies · CAD/CAM', '10 working days', 'A2 / gingival custom'),
-    c('posterior-crowns', 'fixed', 'Fixed', '4', 'Anterior and Posterior Crown and Bridge', 'updated-posterior-20261006.webp', 'Deliver durable posterior restorations with reliable contacts and minimal chairside occlusal adjustment.', 'Four monolithic zirconia crowns were designed from a fully digital impression and finished with subtle external staining.', 'High-translucency zirconia', 'Intraoral scan · Milled', '4 working days', 'A3'),
+    c('anterior-veneers', 'aesthetic', 'Aesthetic', '8 veneers', 'Anterior Lithium Disilicate Veneers', 'updated-anterior-20261006.webp', 'Create a brighter, more harmonious smile while preserving healthy tooth structure and the patient’s natural character.', 'Eight minimally prepared lithium disilicate veneers were digitally designed, pressed, and individually layered for controlled translucency.', 'Lithium disilicate', 'Digital scan · Pressed ceramic', '7 working days', 'BL3 / custom layering'),
+    c('full-arch-zirconia', 'implants', 'Implants', '12 units', 'Single Full-Arch Zirconia, Screw-Retained - Cemented', 'updated-full-arch-20261006.webp', 'Restore a fully edentulous arch with stable function, cleansable contours, and natural-looking transition zones.', 'A verification-jig workflow and approved PMMA prototype informed a monolithic zirconia final with layered gingival characterization.', 'Multilayer zirconia', 'Scan bodies · CAD/CAM', '10 working days', 'A2 / gingival custom'),
+    c('posterior-crowns', 'fixed', 'Fixed', '4 crowns', 'Anterior and Posterior Crown and Bridge', 'updated-posterior-20261006.webp', 'Deliver durable posterior restorations with reliable contacts and minimal chairside occlusal adjustment.', 'Four monolithic zirconia crowns were designed from a fully digital impression and finished with subtle external staining.', 'High-translucency zirconia', 'Intraoral scan · Milled', '4 working days', 'A3'),
     c('digital-denture', 'removable', 'Removable', 'Full dentures and partial', 'Full dentures and partial, orthodontic appliances', 'updated-denture-20261006.webp', 'Improve retention, phonetics, and facial support for a long-term denture wearer with an unstable existing prosthesis.', 'The approved digital try-in was carried through to a milled base and premium teeth, preserving the verified tooth position.', 'Milled PMMA base', 'Digital impression · Try-in', '8 working days', 'A2 / natural gingiva'),
-    c('implant-bridge', 'implants', 'Implants', '6', 'Implant-Supported Bridge', 'updated-implant-bridge-20261006.webp', 'Replace a posterior span with passive implant fit and a cleansable emergence profile.', 'A screw-retained zirconia bridge was milled over a titanium interface and verified on a printed master model.', 'Zirconia / titanium', 'Scan body · Verification model', '8 working days', 'A2'),
-    c('smile-design', 'aesthetic', 'Aesthetic', '10', 'Veneer Smile Design', 'updated-smile-design-20261006.webp', 'Correct proportion and incisal display while keeping the final result soft and age appropriate.', 'Facially driven planning, a printed mock-up, and ten hand-finished veneers translated the approved design into ceramic.', 'Lithium disilicate', 'DSD · Mock-up · Pressed', '9 working days', 'BL4'),
-    c('layered-crowns', 'fixed', 'Fixed', '3', 'Layered Ceramic Crowns', 'updated-layered-crowns-20261006.webp', 'Match three anterior crowns to adjacent natural teeth with complex internal character.', 'Zirconia frameworks were cut back and layered by hand using clinical photography and a custom shade map.', 'Layered zirconia', 'Digital design · Hand layer', '7 working days', 'Custom shade map'),
+    c('implant-bridge', 'implants', 'Implants', '6 units', 'Implant-Supported Bridge', 'updated-implant-bridge-20261006.webp', 'Replace a posterior span with passive implant fit and a cleansable emergence profile.', 'A screw-retained zirconia bridge was milled over a titanium interface and verified on a printed master model.', 'Zirconia / titanium', 'Scan body · Verification model', '8 working days', 'A2'),
+    c('smile-design', 'aesthetic', 'Aesthetic', '10 veneers', 'Veneer Smile Design', 'updated-smile-design-20261006.webp', 'Correct proportion and incisal display while keeping the final result soft and age appropriate.', 'Facially driven planning, a printed mock-up, and ten hand-finished veneers translated the approved design into ceramic.', 'Lithium disilicate', 'DSD · Mock-up · Pressed', '9 working days', 'BL4'),
+    c('layered-crowns', 'fixed', 'Fixed', '3 crowns', 'Layered Ceramic Crowns', 'updated-layered-crowns-20261006.webp', 'Match three anterior crowns to adjacent natural teeth with complex internal character.', 'Zirconia frameworks were cut back and layered by hand using clinical photography and a custom shade map.', 'Layered zirconia', 'Digital design · Hand layer', '7 working days', 'Custom shade map'),
     c('clear-aligners', 'orthodontic', 'Orthodontic', '24 stages', 'Clear Aligner Series', 'updated-aligner-20261006.webp', 'Resolve mild crowding and improve arch form through a conservative, staged movement plan.', 'A 24-stage setup with programmed attachments and two refinement checkpoints supported predictable tracking.', 'Multilayer aligner foil', 'Scan · Setup · 3D print', '6 working days', 'Clear'),
     c('maryland-bridge', 'fixed', 'Fixed', '1 pontic', 'Maryland Bridge Restoration', 'updated-maryland-20261006.webp', 'Replace a missing lateral incisor with a conservative solution and discreet palatal retention.', 'A single-wing zirconia framework was digitally positioned and layered to blend into the anterior smile line.', 'Layered zirconia', 'Digital scan · Milled', '6 working days', 'A1'),
     c('partial-framework', 'removable', 'Removable', 'Lower', 'Cast Partial Framework', 'updated-partial-20261006.webp', 'Provide stable bilateral support while maintaining a slim, comfortable lingual profile.', 'The cobalt-chrome framework was digitally surveyed, printed in resin, cast, finished, and fit-checked on the master model.', 'Cobalt chrome', 'Digital survey · Cast', '7 working days', 'Metal framework'),
-    c('feldspathic-veneers', 'aesthetic', 'Aesthetic', '6', 'Feldspathic Layered Veneers', 'updated-veneers-20261006.webp', 'Close minor spaces and refine incisal form with the most conservative ceramic thickness possible.', 'Six refractory-die feldspathic veneers were layered for enamel-like depth with highly controlled margins.', 'Feldspathic ceramic', 'Wax-up · Refractory layer', '8 working days', 'A1 / translucent'),
-    c('custom-abutments', 'implants', 'Implants', '2', 'Custom Titanium Abutments', 'updated-abutments-20261006.webp', 'Create ideal restorative support where implant angulation compromised the emergence path.', 'Two patient-specific titanium abutments were digitally designed with tissue-supporting contours and verified clearances.', 'Grade 5 titanium', 'Scan body · CAD/CAM', '5 working days', 'Titanium'),
+    c('feldspathic-veneers', 'aesthetic', 'Aesthetic', '6 veneers', 'Feldspathic Layered Veneers', 'updated-veneers-20261006.webp', 'Close minor spaces and refine incisal form with the most conservative ceramic thickness possible.', 'Six refractory-die feldspathic veneers were layered for enamel-like depth with highly controlled margins.', 'Feldspathic ceramic', 'Wax-up · Refractory layer', '8 working days', 'A1 / translucent'),
+    c('custom-abutments', 'implants', 'Implants', '2 abutments', 'Custom Titanium Abutments', 'updated-abutments-20261006.webp', 'Create ideal restorative support where implant angulation compromised the emergence path.', 'Two patient-specific titanium abutments were digitally designed with tissue-supporting contours and verified clearances.', 'Grade 5 titanium', 'Scan body · CAD/CAM', '5 working days', 'Titanium'),
   ],
 }
 

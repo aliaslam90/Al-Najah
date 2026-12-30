@@ -39,15 +39,51 @@ function build(cms) {
 }
 
 function paint(c, first) {
-  const { html, title, description } = renderSite(c)
+  const { html, title, description, path, noindex } = renderSite(c)
   const y = window.scrollY
   document.querySelector('#app').innerHTML = html
   document.title = title
   if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+  if (path) {
+    const address = new URL(path, document.querySelector('link[rel="canonical"]')?.href || location.href).href
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', address)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', address)
+  }
+  if (noindex) {
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex')
+    document.querySelector('link[rel="canonical"]')?.remove()
+  }
+  loadMapWhenNear()
   setFormMessages(c.global['case-form'].messages)
   initializeHomeGallery(c.collections.cases.items)
   if (first) initInteractions()
   else { import('../../forms.js').then((m) => m.initializeForms()); window.scrollTo(0, y) }
+}
+
+/** The Google map is heavy: fetch it only when the visitor gets close to it. */
+function loadMapWhenNear() {
+  document.querySelectorAll('iframe[data-map-src]').forEach((f) => {
+    const load = () => { f.src = f.dataset.mapSrc; f.removeAttribute('data-map-src') }
+    if (!('IntersectionObserver' in window)) return load()
+    const io = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) { io.disconnect(); load() } }, { rootMargin: '150px' })
+    io.observe(f)
+  })
+}
+
+/** Links such as /contact#start: the target exists only after the page is drawn, so go to it now. */
+function goToAnchor() {
+  let id = ''
+  try { id = decodeURIComponent(location.hash.slice(1)) } catch { return }
+  const el = id && document.getElementById(id)
+  if (!el) return
+  const go = () => el.scrollIntoView({ behavior: 'instant', block: 'start' })
+  let moved = false
+  const stop = () => { moved = true }
+  for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(t, stop, { once: true, passive: true })
+  go()
+  // Fonts and pictures can still shift the page a little
+  document.fonts?.ready.then(() => { if (!moved) go() })
+  if (document.readyState !== 'complete') window.addEventListener('load', () => { if (!moved) go() }, { once: true })
 }
 
 function hideLoader() {
@@ -60,6 +96,7 @@ function hideLoader() {
 const cms = await loadContent()
 const site = { pages: {}, collections: {}, global: {}, settings: {}, ...cms }
 paint(build(site), true)
+goToAnchor()
 hideLoader()
 
 // Inside the CMS editor's preview: show unsaved changes as they are typed, and let a click pick the text to edit.

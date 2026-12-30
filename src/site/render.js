@@ -62,7 +62,7 @@ function whatsappFloat(c) {
 function caseForm(c) {
   const f = c.global['case-form'], s = c.settings.site
   const wa = '<img class="icon" src="/assets/icons/whatsapp-144.webp" alt="" aria-hidden="true" width="20" height="20">'
-  return `<section class="case-panel" id="start"><div><div class="eyebrow">${esc(f.eyebrow)}</div><h2>${rich(f.titleHtml)}</h2><p>${esc(f.text)}</p><a class="btn" style="background:#fff" href="${url(f.buttonLink)}">${esc(f.button)}</a><div class="contact-actions"><a href="tel:${digits(s.phone)}"><span class="icon-disc">${icon('phone')}</span><span><small>${esc(s.phoneLabel)}</small>${esc(s.phone)}</span></a><a href="${waLink(s.whatsapp)}" target="_blank" rel="noopener noreferrer"><span class="icon-disc">${wa}</span><span><small>${esc(s.whatsappLabel)}</small>${esc(s.whatsapp)}</span></a><a class="contact-email-action" href="mailto:${esc(s.email)}"><span class="icon-disc">${icon('email')}</span><span><small>${esc(s.emailLabel)}</small>${esc(s.email)}</span></a></div></div><form class="form" data-case-form><div class="eyebrow">${esc(f.formEyebrow)}</div><div class="form-grid"><label class="wide">${esc(f.nameLabel)}<input name="name" autocomplete="name" placeholder="${esc(f.namePlaceholder)}" required></label><label>${esc(f.emailLabel)}<input name="email" type="email" autocomplete="email" placeholder="${esc(f.emailPlaceholder)}" required></label><label>${esc(f.clinicLabel)}<input name="clinic" autocomplete="organization" placeholder="${esc(f.clinicPlaceholder)}"></label><label>${esc(f.phoneLabel)}<input name="phone" type="tel" autocomplete="tel" placeholder="${esc(f.phonePlaceholder)}" required></label><label>${esc(f.serviceLabel)}<select name="service"><option>${esc(f.servicePlaceholder)}</option>${each(f.serviceOptions, (o) => `<option>${esc(o)}</option>`)}</select></label></div><button class="btn" type="submit">${esc(f.submitButton)} ${icon('arrow')}</button><p style="font-size:11px">${esc(f.note)}</p><p class="form-status" role="status"></p></form></section>`
+  return `<section class="case-panel" id="start"><div><div class="eyebrow">${esc(f.eyebrow)}</div><h2>${rich(f.titleHtml)}</h2><p>${esc(f.text)}</p><a class="btn" style="background:#fff" href="${url(f.buttonLink)}">${esc(f.button)}</a><div class="contact-actions"><a href="tel:${digits(s.phone)}"><span class="icon-disc">${icon('phone')}</span><span><small>${esc(s.phoneLabel)}</small>${esc(s.phone)}</span></a><a href="${waLink(s.whatsapp)}" target="_blank" rel="noopener noreferrer"><span class="icon-disc">${wa}</span><span><small>${esc(s.whatsappLabel)}</small>${esc(s.whatsapp)}</span></a><a class="contact-email-action" href="mailto:${esc(s.email)}"><span class="icon-disc">${icon('email')}</span><span><small>${esc(s.emailLabel)}</small>${esc(s.email)}</span></a></div></div><form class="form" data-case-form><div class="eyebrow">${esc(f.formEyebrow)}</div><div class="form-grid"><label class="wide">${esc(f.nameLabel)}<input name="name" autocomplete="name" placeholder="${esc(f.namePlaceholder)}" required></label><label>${esc(f.emailLabel)}<input name="email" type="email" autocomplete="email" placeholder="${esc(f.emailPlaceholder)}" required></label><label>${esc(f.clinicLabel)}<input name="clinic" autocomplete="organization" placeholder="${esc(f.clinicPlaceholder)}"></label><label>${esc(f.phoneLabel)}<input name="phone" type="tel" autocomplete="tel" placeholder="${esc(f.phonePlaceholder)}" pattern="[0-9٠-٩+\\(\\) .\\-]{6,30}" title="Phone number: digits, spaces, + ( ) - only" required></label><label>${esc(f.serviceLabel)}<select name="service"><option>${esc(f.servicePlaceholder)}</option>${each(f.serviceOptions, (o) => `<option>${esc(o)}</option>`)}</select></label></div><button class="btn" type="submit">${esc(f.submitButton)} ${icon('arrow')}</button><p style="font-size:12px">${esc(f.note)}</p><p class="form-status" role="status"></p></form></section>`
 }
 
 function footer(c) {
@@ -95,7 +95,7 @@ function home(c) {
 
     <section class="hp-technology hp-band"><div class="hp-two-head"><div><p class="hp-kicker">${esc(p.technology.kicker)}</p><h2>${rich(p.technology.titleHtml)}</h2></div><div><p>${esc(p.technology.text)}</p><a href="${url(p.technology.linkHref)}">${esc(p.technology.linkText)} <span>${ARROW}</span></a></div></div><div class="hp-tech-grid">${each(p.technology.items, (x) => `<article><span class="hp-icon">${img(x.iconImage)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></article>`)}</div></section>
 
-    <section class="hp-cases hp-band"><div class="hp-section-head"><div><p class="hp-kicker">${esc(p.featuredCases.kicker)}</p><h2>${rich(p.featuredCases.titleHtml)}</h2></div><a href="${url(p.featuredCases.linkHref)}">${esc(p.featuredCases.linkText)} <span>${ARROW}</span></a></div><div class="hp-case-grid">${each(p.featuredCases.items, (x, i) => `<a class="hp-case hp-case-${i + 1}" href="${caseLink(x.caseId)}">${img(x.image, '', ' loading="lazy"')}<span class="hp-photo-shade"></span><span class="hp-case-copy"><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong></span></a>`)}</div></section>
+    <section class="hp-cases hp-band"><div class="hp-section-head"><div><p class="hp-kicker">${esc(p.featuredCases.kicker)}</p><h2>${rich(p.featuredCases.titleHtml)}</h2></div><a href="${url(p.featuredCases.linkHref)}">${esc(p.featuredCases.linkText)} <span>${ARROW}</span></a></div><div class="hp-case-grid">${each(p.featuredCases.items, (x, i) => `<a class="hp-case hp-case-${i + 1}" href="${caseLink(x.caseId)}">${img(x.image, `${x.title}: finished case photo`, ' loading="lazy"')}<span class="hp-photo-shade"></span><span class="hp-case-copy"><small>${esc(x.category)}</small><strong>${esc(x.title)}</strong></span></a>`)}</div></section>
 
     <section class="hp-services"><div class="hp-two-head"><div><p class="hp-kicker">${esc(p.services.kicker)}</p><h2>${rich(p.services.titleHtml)}</h2></div><p>${esc(p.services.text)}</p></div><div class="hp-service-grid">${each(p.services.items, (x, i) => `<a class="hp-service-card hp-service-${i + 1}" href="${url(x.link)}"><span class="hp-card-top">[ ${i + 1} ] <b>${ARROW}</b></span><span class="hp-service-copy"><strong>${esc(x.title)}${x.titleItalic ? ` <i>${esc(x.titleItalic)}</i>` : ''}</strong><small>${esc(x.text)}</small>${x.badge ? `<em>${esc(x.badge)}</em>` : ''}</span></a>`)}</div></section>
 
@@ -164,7 +164,7 @@ function technology(c) {
   <section class="tech-showcase" aria-label="Technology workflow">
     ${each(p.showcase, (x, i) => `
       <article class="tech-showcase-row ${i % 2 ? 'reverse' : ''}">
-        <div class="tech-showcase-image"><img ${srcAttrs(x.image)} alt="" loading="lazy"></div>
+        <div class="tech-showcase-image"><img ${srcAttrs(x.image)} alt="${esc(x.title)}" loading="lazy"></div>
         <div class="tech-showcase-copy">
           <span class="tech-icon">${ti(x.iconImage)}</span>
           <div class="eyebrow">${esc(x.eyebrow)}</div>
@@ -205,7 +205,7 @@ function cases(c) {
   <section class="cases-archive">
     <div class="filters" aria-label="Filter case studies">${each(filters, (f, i) => `<button class="${i === 0 ? 'selected' : ''}" type="button" data-filter="${esc(f.category)}">${esc(f.label)}</button>`)}</div>
     <div class="gallery">${each(list, (x, i) => `<a class="case-card" data-category="${esc(x.category)}" href="${caseLink(x.id)}">
-        <img ${srcAttrs(x.image)} alt="" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+        <img ${srcAttrs(x.image)} alt="${esc(x.title)}: finished case photo" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}>
         <div class="case-category">${esc(x.categoryLabel)}</div>
         <div class="case-copy"><h2>${esc(x.title)}</h2></div>
         <span class="case-open" aria-hidden="true"><img class="icon" src="/assets/icons/arrow.svg" alt="" width="16" height="16"></span>
@@ -217,10 +217,17 @@ function caseStudy(c) {
   const p = c.pages['case-study'], list = c.collections.cases.items
   if (!list.length) return ''
   const want = new URLSearchParams(location.search).get('case')
-  const e = list.find((x) => x.id === want) || list[0]
+  const e = want ? list.find((x) => x.id === want) : list[0]
+  if (!e) {
+    c.__title = `${p.notFoundTitle} | ${c.settings.site.siteName}`
+    c.__description = p.notFoundText
+    c.__noindex = true
+    return `<section class="cd-missing"><h1>${esc(p.notFoundTitle)}</h1><p>${esc(p.notFoundText)}</p><a class="btn" href="/cases">${esc(p.backText)}</a></section>`
+  }
+  c.__path = caseLink(e.id)
   const next = list[(list.indexOf(e) + 1) % list.length]
   c.__title = `${e.title} | ${c.settings.site.siteName}`
-  c.__description = `${e.title}: a ${String(e.categoryLabel).toLowerCase()} dental laboratory case study by ${c.settings.site.siteName}.`
+  c.__description = `${e.title}: ${String(e.categoryLabel).toLowerCase()} dental laboratory case study by ${c.settings.site.siteName}. ${[e.material, e.workflow].filter(Boolean).join(', ')}.`
   const L = p.factLabels
   const facts = [[L.restoration, e.restoration], [L.material, e.material], [L.workflow, e.workflow], [L.turnaround, e.turnaround], [L.shade, e.shade]]
   return `<article class="case-detail">
@@ -289,7 +296,7 @@ function contact(c) {
         <div class="contact-address-list">${each(rows, ([k, v, href, label]) => `<div class="contact-address-row"><span class="icon-disc">${ic(k)}</span><div class="contact-detail"><small>${esc(label)}</small>${href ? `<a href="${esc(href)}"${k === 'whatsapp' ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(v)}</a>` : `<span>${esc(v)}</span>`}</div></div>`)}</div>
       </div>
       <div class="contact-map-card">
-        <iframe class="contact-map-iframe" title="${esc(s.siteName)} Location Map" src="https://www.google.com/maps?q=${q}&z=17&output=embed" width="100%" height="100%" loading="lazy" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe class="contact-map-iframe" title="${esc(s.siteName)} Location Map" data-map-src="https://www.google.com/maps?q=${q}&z=17&output=embed" width="100%" height="100%" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div class="contact-map-note">
           <span>${esc(p.mapNoteTitle)}</span>
           <p>${rich(p.mapNoteHtml)}</p>
@@ -312,5 +319,5 @@ export function renderSite(c) {
   const hasCaseForm = page.showCaseForm !== false
   const main = fn(c) + (hasCaseForm ? caseForm(c) : '')
   const html = `<div class="shell page-${PAGE}" id="top">${header(c, hasCaseForm)}<main id="main">${main}</main>${footer(c)}${whatsappFloat(c)}</div>`
-  return { html, title: c.__title || page.seo?.title || c.settings.site.siteName, description: c.__description || page.seo?.description || '' }
+  return { html, title: c.__title || page.seo?.title || c.settings.site.siteName, description: c.__description || page.seo?.description || '', path: c.__path, noindex: !!c.__noindex }
 }
