@@ -1,0 +1,177 @@
+{
+ "/assets/about-page/lab-interior.webp": [
+  "/assets/about-page/lab-interior-800.webp",
+  800,
+  1560
+ ],
+ "/assets/cases-page/updated-abutments-20261006.webp": [
+  "/assets/cases-page/updated-abutments-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-aligner-20261006.webp": [
+  "/assets/cases-page/updated-aligner-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-anterior-20261006.webp": [
+  "/assets/cases-page/updated-anterior-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-denture-20261006.webp": [
+  "/assets/cases-page/updated-denture-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-full-arch-20261006.webp": [
+  "/assets/cases-page/updated-full-arch-20261006-800.webp",
+  800,
+  1280
+ ],
+ "/assets/cases-page/updated-implant-bridge-20261006.webp": [
+  "/assets/cases-page/updated-implant-bridge-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-layered-crowns-20261006.webp": [
+  "/assets/cases-page/updated-layered-crowns-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-maryland-20261006.webp": [
+  "/assets/cases-page/updated-maryland-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-partial-20261006.webp": [
+  "/assets/cases-page/updated-partial-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-posterior-20261006.webp": [
+  "/assets/cases-page/updated-posterior-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-smile-design-20261006.webp": [
+  "/assets/cases-page/updated-smile-design-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/cases-page/updated-veneers-20261006.webp": [
+  "/assets/cases-page/updated-veneers-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/home/424-2387-img-photo160681184168923dfddce3e95.webp": [
+  "/assets/home/424-2387-img-photo160681184168923dfddce3e95-800.webp",
+  800,
+  1920
+ ],
+ "/assets/home/partner-datron.png": [
+  "/assets/home/partner-datron-400.webp",
+  400,
+  1000
+ ],
+ "/assets/home/partner-dentium.png": [
+  "/assets/home/partner-dentium-400.webp",
+  400,
+  1000
+ ],
+ "/assets/home/partner-dynamic.png": [
+  "/assets/home/partner-dynamic-400.webp",
+  400,
+  1000
+ ],
+ "/assets/home/partner-ivoclar.png": [
+  "/assets/home/partner-ivoclar-400.webp",
+  400,
+  1000
+ ],
+ "/assets/home/partner-vita.png": [
+  "/assets/home/partner-vita-400.webp",
+  400,
+  2000
+ ],
+ "/assets/home/partner-zircon.png": [
+  "/assets/home/partner-zircon-400.webp",
+  400,
+  1000
+ ],
+ "/assets/home/partner-zirkonzahn.png": [
+  "/assets/home/partner-zirkonzahn-400.webp",
+  400,
+  1000
+ ],
+ "/assets/home/updated-anterior-20261006.webp": [
+  "/assets/home/updated-anterior-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/home/updated-denture-20261006.webp": [
+  "/assets/home/updated-denture-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/home/updated-full-arch-20261006.webp": [
+  "/assets/home/updated-full-arch-20261006-800.webp",
+  800,
+  1280
+ ],
+ "/assets/home/updated-posterior-20261006.webp": [
+  "/assets/home/updated-posterior-20261006-800.webp",
+  800,
+  1920
+ ],
+ "/assets/icons/logo-stacked.png": [
+  "/assets/icons/logo-stacked-400.webp",
+  400,
+  2000
+ ],
+ "/assets/services-page/aligners-retainers-functional.webp": [
+  "/assets/services-page/aligners-retainers-functional-800.webp",
+  800,
+  1600
+ ],
+ "/assets/services-page/complete-partial-dentures.webp": [
+  "/assets/services-page/complete-partial-dentures-800.webp",
+  800,
+  1600
+ ],
+ "/assets/services-page/crowns-bridges.webp": [
+  "/assets/services-page/crowns-bridges-800.webp",
+  800,
+  1600
+ ],
+ "/assets/services-page/implant-solutions.webp": [
+  "/assets/services-page/implant-solutions-800.webp",
+  800,
+  1600
+ ],
+ "/assets/services-page/veneers-smile-design.webp": [
+  "/assets/services-page/veneers-smile-design-800.webp",
+  800,
+  1600
+ ],
+ "/assets/technology-page/design.webp": [
+  "/assets/technology-page/design-800.webp",
+  800,
+  1920
+ ],
+ "/assets/technology-page/manufacturing.webp": [
+  "/assets/technology-page/manufacturing-800.webp",
+  800,
+  1920
+ ],
+ "/assets/technology-page/post-processing.webp": [
+  "/assets/technology-page/post-processing-800.webp",
+  800,
+  1920
+ ],
+ "/assets/technology-page/scanning.webp": [
+  "/assets/technology-page/scanning-800.webp",
+  800,
+  1920
+ ]
+}
