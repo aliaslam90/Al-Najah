@@ -11,8 +11,10 @@ const params = new URLSearchParams(location.search)
 const PREVIEW = params.has('preview')
 const IN_CMS_FRAME = window.parent !== window && params.has('cmsframe')
 
-/** Published content (or, with ?preview=1 for signed-in editors, saved drafts). Never blocks for long. */
-async function loadContent(timeoutMs = 2500) {
+/** Published content (or, with ?preview=1 for signed-in editors, saved drafts).
+ *  On a slow connection the loading screen stays up to 10 seconds, so visitors see the published text and not
+ *  the built-in one; after that the built-in content is shown rather than nothing. */
+async function loadContent(timeoutMs = 10000) {
   const ctrl = typeof AbortController === 'function' ? new AbortController() : null
   const t = ctrl && setTimeout(() => ctrl.abort(), timeoutMs)
   try {
